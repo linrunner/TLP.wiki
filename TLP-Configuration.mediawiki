@@ -4,7 +4,7 @@ All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-
 
 The config file can be changed with any text editor (root privilege is needed). For example:
 
-gksudo gedit /etc/default/tlp
+ gksudo gedit /etc/default/tlp
 
 <u>Hint:</u> when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
@@ -23,10 +23,8 @@ General hints:
 To disable TLP set to 0 and reboot.
 
 == Kernel and File System ==
-
- <nowiki>DISK_IDLE_SECS_ON_AC=0
- DISK_IDLE_SECS_ON_BAT=2</nowiki>
-
+ DISK_IDLE_SECS_ON_AC=0
+ DISK_IDLE_SECS_ON_BAT=2
 Activates [http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt  kernel laptop mode] (values > 0). No changes needed.
 
   MAX_LOST_WORK_SECS_ON_AC=15
