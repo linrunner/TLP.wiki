@@ -220,7 +220,7 @@ Exclude USB devices from auto suspend mode. Useful for devices having trouble wa
 {{{
   DEVICES_TO_DISABLE_ON_STARTUP="bluetooth wifi wwan"
 }}}
-Disable //builtin// radio devices upon system start:
+Disables //builtin// radio devices upon system start:
 * bluetooth 
 * wifi – Wireless LAN
 * wwan – UMTS
@@ -231,7 +231,7 @@ Multiple devices are separated with blanks.
 {{{
   DEVICES_TO_DISABLE_ON_SHUTDOWN="bluetooth wifi wwan"
 }}}
-Disable builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
+Disables builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
 == Battery  ==
 //ThinkPads only//
