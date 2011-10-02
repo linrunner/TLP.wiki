@@ -75,7 +75,7 @@ Set the "Advanced Power Management Level". Possible values range between 1 and 2
 * 1 – max power saving / minimum performance – **Important:** this setting may lead to increased disk drive wear and tear because of excessive read-write head unloading - recognizable by clicking noises
 * 128 – compromise between power saving and wear (TLP standard setting on battery)
 * 254 – minimum power saving / max performance (TLP standard setting on ac)
-* 255 – aus (wird von manchen Festplatten nicht unterstützt)
+* 255 – disable APM (not supported by some disk models)
 
 Different values for multiple disks are separated with blanks.
 
