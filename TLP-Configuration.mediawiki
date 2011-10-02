@@ -202,7 +202,7 @@ Controls [http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt run-
  USB_AUTOSUSPEND=1
 
 Set [http://www.lesswatts.org/projects/devices-power-management/usb.php auto suspend mode] for all USB devices upon system start or a change of power source. Excluded are input devices like mice and keyboards. Possible values:
-* 1 - enable [
+* 1 - enable
 * 0 - disable
  
  USB_BLACKLIST="1111:2222 3333:4444"
