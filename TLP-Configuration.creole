@@ -55,7 +55,7 @@ Frequency/voltage ID pairs for the undervolting of Intel processors. Assumes tha
 }}}
 Defines the disk devices the following parameters are effective for. Multiple devices are separated with blanks. 
 
-When using a 2nd disk in a swappable drive slot or the Ultrabay, the assignment of device names by the kernel (sda/sdb) can change possibly. In this case it is advisable to do the device assignment using IDs:
+When using a 2nd disk in a swappable drive slot or the Ultrabay, the assignment of device names by the kernel (sda/sdb) can change possibly. In this case it is advisable to do the device assignment using ID's:
 {{{
 DISK_DEVICES="ata-INTEL_SSDSA2M160G2GC_XZY123456890 ata-HITACHI_HTS541612J9SA00_XZY123456890"
 }}}
@@ -101,7 +101,7 @@ SSD's don't have moving parts, therefore this setting is "don't care" for them a
 {{{
   DISK_IOSCHED="deadline cfq"
 }}}
-Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. Possible values:
+Sets the [[I/O scheduler|http://en.wikipedia.org/wiki/I/O_scheduling]] per disk. Possible values:
 * cfq – Linux default, suggestion for conventional HDD's
 * deadline – suggestion for SSD's
 * noop – alternative for SSD
@@ -115,9 +115,9 @@ Different values for multiple disks are separated with blanks.
   SATA_LINKPWR_ON_BAT=min_power
 }}}
 Sets the power management mode for the SATA links connecting disk and optical drives. Possible values:
-* min_power - max power saving / minimum performance 
-* medium_power - compromise between power saving and performance
-* max_performance - minimum power saving / max performance
+* min_power – max power saving / minimum performance 
+* medium_power – compromise between power saving and performance
+* max_performance – minimum power saving / max performance
 
 == PCI Express Bus ==
 === Active State Power Management ===
@@ -125,7 +125,7 @@ Sets the power management mode for the SATA links connecting disk and optical dr
   PCIE_ASPM_ON_AC=performance
   PCIE_ASPM_ON_BAT=powersave
 }}}
-Sets PCIe ASPM power saving mode. Available with kernel 2.6.35 and above. Possible values:
+Sets [[PCIe ASPM|http://www.lesswatts.org/projects/devices-power-management/pcie.php]] power saving mode. Available with kernel 2.6.35 and above. Possible values:
 * default
 * performance
 * powersave
@@ -138,7 +138,7 @@ Sets PCIe ASPM power saving mode. Available with kernel 2.6.35 and above. Possib
   RADEON_POWER_PROFILE_ON_AC=high
   RADEON_POWER_PROFILE_ON_BAT=low
 }}}
-Controls the graphics card's clock. Available on Ubuntu 10.10 / kernel 2.6.35 and above with radeon driver, not fglrx. Possible values:
+Controls the graphics card's clock. Available with kernel 2.6.35 and above. Supported by the radeon driver, not fglrx. Possible values:
 * low
 * mid
 * high
@@ -193,7 +193,7 @@ Device file for the optical drive (default: **/dev/sr0**).
 
 **Hints:**
 * Power on the drive by operating the drive slot/Ultrabay releasing and reinserting the eject lever; on newer models push the media eject button 
-* Devices other than optical drives – in particular hard disk drives – are not affected by this setting
+* Devices other than optical drives – in particular hard disk drives – are //not affected// by this setting
 
 == Run-Time Power Management ==
 {{{
@@ -208,7 +208,7 @@ Controls [[run-time power management|http://www.mjmwired.net/kernel/Documentatio
 {{{
   USB_AUTOSUSPEND=1
 }}}
-Set [[auto suspend mode|http://www.lesswatts.org/projects/devices-power-management/usb.php]] for all USB devices upon system start or a change of power source. Excluded are input devices like mice and keyboards. Possible values:
+Set [[auto suspend mode|http://www.lesswatts.org/projects/devices-power-management/usb.php]] for all USB devices upon system start or a change of power source. Input devices like mice and keyboards are exluded by default. Possible values:
 * 1 – enable
 * 0 – disable
 {{{
@@ -247,7 +247,7 @@ Set ThinkPad battery thresholds for main battery (BAT0) and auxiliary/Ultrabay b
 
 Charging starts upon connecting ac power, but only if the remaining capacity charge is below the value of START_CHARGE_TRESH. Charging stops when reaching the STOP_CHARGE_TRESH value.
 
-The default config file provides sample settings designed to minimize battery wear - the battery is charged to 80% only. However these settings are disabled by default and must be enabled explicitly by the user (remove the leading '#'). The effective hardware defaults are 96%/100%. 
+The [[default configuration file|https://github.com/linrunner/TLP/blob/master/default]] provides sample settings designed to minimize battery wear - the battery is charged to 80% only. However these settings are disabled by default and must be enabled explicitly by the user (remove the leading '#'). The effective hardware defaults are 96%/100%. 
 
 **Hint:** the charging process is not controlled by software, but by the hardware. TLP just writes the thresholds to the hardware registers (via [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]]).
 
@@ -264,7 +264,8 @@ For reference see [[/etc/default/tlp|https://github.com/linrunner/TLP/blob/maste
 
 = Links =
 * [[I/O scheduling|http://en.wikipedia.org/wiki/I/O_scheduling]] – Wikipedia article
-* [[Laptop Mode|http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt]] – Kernel documentation 
+* [[Laptop Mode|http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt]] – Kernel
+* [[PCIe ASPM|http://www.lesswatts.org/projects/devices-power-management/pcie.php]] – PCI Express Active State Power Management
 * [[PHC wiki|http://www.linux-phc.org/wiki/doku.php]] – PHC documentation
 * [[Radeon driver documentation|http://wiki.x.org/wiki/RadeonFeature ]] – see "KMS Power Management Options"
 * [[rfkill|http://wireless.kernel.org/en/users/Documentation/rfkill]] – Kernel framework for switching raddio devices
