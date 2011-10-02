@@ -28,3 +28,113 @@ TLP does not replace but enhance the existing power management of your Linux ins
 * Wifi, bluetooth and wwan devices can be selectively disabled on system startup and shutdown
 * wwan state is restored after suspend/hibernate
 
+= Installation =
+== Prerequisites ==
+* User specific power saving settings and scripts – for example in **/etc/rc.local** – have been removed, otherwise expect unpredictable results
+* **laptop-mode-tools** is //not// installed
+
+== Ubuntu 10.04 – 11.10 ==
+Add the [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your package sources with the commands: 
+{{{
+sudo add-apt-repository ppa:linrunner/tlp
+sudo apt-get update
+}}}
+
+Install the following packages:
+* **tlp** //(PPA)// 
+* **tp-smapi-dkms** //(universe)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}
+* **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
+* **ethtool** //(main)// – optional, needed to disable wake on lan
+* **powertop** //(main)// – optional, displays power consumption
+The above packages may be installed via package management tools (Ubuntu Software Center, Synaptic, ...) or via terminal command:
+{{{
+sudo apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
+}}}
+
+== Debian 6.0 ==
+Execute the following steps in a root shell.
+
+Add a line for the package repository [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (Ubuntu 10.04) to your **/etc/apt/sources.list**:
+{{{ 
+deb http://ppa.launchpad.net/linrunner/tlp/ubuntu lucid main
+}}}
+Add the public key for the PPA:
+{{{
+apt-key adv --keyserver gpg-keyserver.de --recv-keys 02D65EFF
+}}}
+Update package data:
+{{{
+apt-get update
+}}}
+
+Install the following packages:
+* **tlp** //(PPA)//
+* **tp-smapi-dkms** //(main)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}
+* **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
+* **ethtool** //(main)// – optional, needed to disable wake on lan
+* **powertop** //(main)// – optional, displays power consumption
+The above packages may be installed via package management tools or via terminal command:
+{{{
+apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
+}}}
+
+== Arch Linux ==
+[[TLP for Arch Linux|https://wiki.archlinux.org/index.php/Tlp]] is available via [[AUR|https://aur.archlinux.org/packages.php?ID=48464l]]. For installation instructions see the [[Arch Wiki|https://wiki.archlinux.org/index.php/Tlp Arch Wiki]].
+
+== Gentoo ==
+Installation of [[TLP for Gentoo|http://de.gentoo-wiki.com/wiki/TLP]] is described in the [[Gentoo Wiki|http://de.gentoo-wiki.com/wiki/TLP]].
+
+== openSUSE 11.3 – 11.4 ===
+The following steps install TLP on openSUSE (in a root shell).
+
+Add package repositories:
+
+**openSUSE 11.3**
+{{{
+zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSUSE_11.3/home:cdersch:TLP.repo
+}}}
+In case the contrib repo is not yet active:
+{{{
+zypper ar -f http://download.opensuse.org/repositories/openSUSE:/11.3:/Contrib/standard/openSUSE:11.3:Contrib.repo 
+}}}
+
+**openSUSE 11.4**
+{{{
+zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSUSE_11.4/home:cdersch:TLP.repo
+}}}
+In case the contrib repo is not yet active:
+{{{
+zypper ar -f http://download.opensuse.org/repositories/openSUSE:/11.4:/Contrib/standard/openSUSE:11.4:Contrib.repo 
+}}}
+
+Update repository data:
+{{{
+zypper ref
+}}}
+
+Install the following packages:
+* **tlp** //(TLP repo)//
+* **tp_smapi-kmp-desktop** //(contrib repo)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}; Package name must be adapted to your kernel variant, use {{{uname -r}}}
+* **smartmontools** //(openSUSE repo)// – optional, needed by  {{{tlp-stat}}} to display disk drive S.M.A.R.T. data
+* **ethtool** //(openSUSE repo)// – optional, needed to disable wake on lan
+* **powertop** //(openSUSE repo)// – optional, displays power consumption
+
+Install the above packages with the following command (in a root shell):
+{{{
+zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool powertop
+}}}
+
+= Start =
+TLP settings are effective after the next reboot. To activate them immediately use:
+{{{
+sudo tlp start
+}}}
+
+= Configuration =
+All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]].
+
+Changes may be activated without reboot:
+{{{
+sudo tlp start
+}}}
+
