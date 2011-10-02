@@ -46,7 +46,8 @@ Install the following packages:
 * **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
 * **ethtool** //(main)// – optional, needed to disable wake on lan
 * **powertop** //(main)// – optional, displays power consumption
-The above packages may be installed via package management tools (Ubuntu Software Center, Synaptic, ...) or via terminal command:
+
+The above packages may be installed via package management tools (Ubuntu Software Center, Synaptic, ...) or terminal command:
 {{{
 sudo apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
 }}}
@@ -54,8 +55,8 @@ sudo apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools eth
 == Debian 6.0 ==
 Execute the following steps in a root shell.
 
-Add a line for the package repository [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (Ubuntu 10.04) to your **/etc/apt/sources.list**:
-{{{ 
+Add a line for the package repository [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your **/etc/apt/sources.list**:
+{{{
 deb http://ppa.launchpad.net/linrunner/tlp/ubuntu lucid main
 }}}
 Add the public key for the PPA:
@@ -73,7 +74,8 @@ Install the following packages:
 * **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
 * **ethtool** //(main)// – optional, needed to disable wake on lan
 * **powertop** //(main)// – optional, displays power consumption
-The above packages may be installed via package management tools or via terminal command:
+
+The above packages may be installed via package management tools or terminal command:
 {{{
 apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
 }}}
@@ -125,16 +127,22 @@ zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool powertop
 }}}
 
 = Start =
-TLP settings are effective after the next reboot. To activate them immediately use:
+TLP settings are effective after the next reboot. To apply them immediately use:
 {{{
 sudo tlp start
 }}}
 
 = Configuration =
-All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]].
-
-Changes may be activated without reboot:
+All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]]. Changes may be applied without reboot:
 {{{
 sudo tlp start
 }}}
+
+= Links =
+
+== TLP ==
+* [[TLP Configuration]]
+* [[TLP FAQ]]
+* [[TLP Developer Documentation]]
+
 
