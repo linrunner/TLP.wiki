@@ -1,6 +1,6 @@
 = Introduction =
 
-All of [[TLP|https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux]]'s settings are stored in the config file '''/etc/default/tlp'''. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
+All of [[TLP|https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux]]'s settings are stored in the config file **/etc/default/tlp**. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
 {{{
@@ -270,4 +270,4 @@ For reference see [https://github.com/linrunner/TLP/blob/master/default /etc/def
 * [[Radeon driver documentation|http://wiki.x.org/wiki/RadeonFeature ]] – see "KMS Power Management Options"
 * [[Run-time power management|http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt]] – Kernel documentation
 * [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] – tp-smapi documentation at thinkwiki.org
-* [USB Auto Suspend|http://www.lesswatts.org/projects/devices-power-management/usb.php]] 
+* [[USB Auto Suspend|http://www.lesswatts.org/projects/devices-power-management/usb.php]] 
