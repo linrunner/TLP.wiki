@@ -233,7 +233,7 @@ Multiple devices are separated with blanks.
 }}}
 Disables builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
-== Battery  ==
+== Battery Charge Thresholds ==
 //ThinkPads only//
 {{{
   START_CHARGE_THRESH_BAT0=75 
@@ -243,7 +243,7 @@ Disables builtin radio devices upon system shutdown. May be used as a workaround
   START_CHARGE_THRESH_BAT1=75
   STOP_CHARGE_THRESH_BAT1=80
 }}}
-Set ThinkPad battery thresholds for main battery (BAT0) and auxiliary/Ultrabay battery (BAT1). Values are given as a percentage of the full capacity. 
+Sets ThinkPad battery charge thresholds for main battery (BAT0) and auxiliary/Ultrabay battery (BAT1). Values are given as a percentage of the full capacity. 
 
 Charging starts upon connecting ac power, but only if the remaining capacity charge is below the value of START_CHARGE_TRESH. Charging stops when reaching the STOP_CHARGE_TRESH value.
 
