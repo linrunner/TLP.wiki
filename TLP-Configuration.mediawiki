@@ -24,12 +24,13 @@ To disable TLP set to 0 and reboot.
 
 == Kernel and File System ==
 
-  DISK_IDLE_SECS_ON_AC=0<br />
+  DISK_IDLE_SECS_ON_AC=0
+
   DISK_IDLE_SECS_ON_BAT=2
  
 Activates [http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt  kernel laptop mode] (values > 0). No changes needed.
 
-  MAX_LOST_WORK_SECS_ON_AC=15<b
+  MAX_LOST_WORK_SECS_ON_AC=15
   MAX_LOST_WORK_SECS_ON_BAT=60
 
 Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
