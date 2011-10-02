@@ -1,5 +1,5 @@
 == Introduction ==
- 
+<br>
 All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux TLP]'s settings are stored in the config file '''/etc/default/tlp'''. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical ultrabay drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
