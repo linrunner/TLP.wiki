@@ -14,7 +14,6 @@ General hints:
 * Parameters ending on _BAT are effective when running on battery
 * Parameters containing blanks must be enclosed in double quotes ("") 
 * Some parameters are inactive by default; remove the leading '#' to activate
-* Settings marked with //ThinkPad++// need [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] and therefore work exclusively on ThinkPads
 
 == General ==
 {{{
@@ -234,7 +233,7 @@ Multiple devices are separated with blanks.
 Disable builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
 == Battery  ==
-//ThinkPad++//
+//ThinkPads only//
 {{{
   START_CHARGE_THRESH_BAT0=75 
   STOP_CHARGE_THRESH_BAT0=80
