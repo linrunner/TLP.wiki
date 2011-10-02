@@ -1,5 +1,6 @@
 == Introduction ==
-All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux TLP]'s settings are stored in the config file '''/etc/default/tlp'''. The default installed config file (shown at the end of this document) provides optimum power saving out of the box. Some advanced features like turning off the optical ultrabay drive and battery thresholds need to be activated explicitly.
+ 
+All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux TLP]'s settings are stored in the config file '''/etc/default/tlp'''. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical ultrabay drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
  gksudo gedit /etc/default/tlp
@@ -7,18 +8,19 @@ The config file can be changed with any text editor (root privilege is needed). 
 <u>Hint:</u> when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
 == Parameters ==
-<u>General hints:</u>
+ 
+General hints:
 * Parameters ending on _AC are effective with the power supply connected
 * Parameters ending on _BAT are effective when running on battery
 * Parameters containing blanks must be enclosed in double quotes ("") 
 * Some parameters are inactive by default; remove the leading '#' to activate
 
-<u>''**ThinkPad'':</u> settings marked like this need [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] and therefore work exclusively on ThinkPads.
+Settings marked with ''**ThinkPad'' need [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] and therefore work exclusively on ThinkPads.
 
 === General ===
 
  TLP_ENABLE=1
-Main switch: set to 0 and reboot to disable TLP completely.
+To disable TLP set to 0 and reboot.
 
 === Kernel and File System ===
 
@@ -70,7 +72,7 @@ Different values for multiple disks are separated with blanks.
 
 Solid state drives (SSD) don't support APM, therefore this setting is "don't care" for them and can remain on the default values.
 
-==== Spin Down ====
+==== Spin Down Drive ====
  DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
  DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
 Timeout value until the spindle motor stops when the disk is idle. Valid settings:
