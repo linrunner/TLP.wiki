@@ -1,4 +1,3 @@
-= Configuration =
 All of [[TLP|https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux]]'s settings are stored in the config file **/etc/default/tlp**. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
@@ -6,7 +5,7 @@ The config file can be changed with any text editor (root privilege is needed). 
 gksudo gedit /etc/default/tlp
 }}}
 
-<u>Hint:</u> when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
+**Hint:** when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
 = Parameters =
 General hints:
@@ -258,8 +257,8 @@ For support purposes TLP provides a trace mode. To enable it add the following l
   TLP_DEBUG="run rf pm usb sysfs"
 }}}
 
-= Default Config File =
-For reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] as contained in the installation package.
+= Default Configuration =
+For reference see [[/etc/default/tlp|https://github.com/linrunner/TLP/blob/master/default]] as contained in the installation package.
 
 = Links =
 * [[I/O scheduling|http://en.wikipedia.org/wiki/I/O_scheduling]] – Wikipedia article
