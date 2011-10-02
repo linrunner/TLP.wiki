@@ -1,0 +1,10 @@
+With each release cycle Linux kernel and distributions implement new improvements in terms of laptop power management. Therefore even plain standard installations can show quite good results.
+
+Additional possibilities to save battery power are easily found on the web with the search engine of your choice. But selecting the right solutions for your particular hardware and linux flavour from the myriad of wikis, blogs and forums is much more difficult and often requires advanced linux knowledge on behalf of the user.
+
+TLP brings you the benefits of advanced power management for Linux without the need to understand every technical detail.
+
+TLP does not replace but enhance the existing power management of your Linux installation. Dazu wird TLP beim Systemstart und bei jedem Wechsel der Stromquelle von Power Management aufgerufen und nimmt dann seine Einstellungen vor.
+
+*Please note:** TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
+
