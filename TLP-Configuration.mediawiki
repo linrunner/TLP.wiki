@@ -253,10 +253,11 @@ For support purposes TLP provides a trace mode. To enable it add the following l
  TLP_DEBUG="run rf pm usb sysfs"
 
 == Default Config File ==
-For Reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] from the installation package.
+<br>
+For reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] as contained in the installation package.
 
 = Links =
 * [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] – tp-smapi documentation (thinkwiki.org)
 * [http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt Laptop Mode] – kernel laptop mode documentation 
-* [http://wiki.x.org/wiki/RadeonFeature radeon driver documentation] – see "KMS Power Management Options"
+* [http://wiki.x.org/wiki/RadeonFeature Radeon driver documentation] – see "KMS Power Management Options"
 * [http://www.linux-phc.org/wiki/doku.php PHC wiki] – PHC documentation 
