@@ -233,7 +233,8 @@ Multiple devices are separated with blanks.
 }}}
 Disable builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
-== Battery //ThinkPad++// ==
+== Battery  ==
+//ThinkPad++//
 {{{
   START_CHARGE_THRESH_BAT0=75 
   STOP_CHARGE_THRESH_BAT0=80
@@ -258,7 +259,7 @@ For support purposes TLP provides a trace mode. To enable it add the following l
   TLP_DEBUG="run rf pm usb sysfs"
 }}}
 
-== Default Config File ==
+= Default Config File =
 For reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] as contained in the installation package.
 
 = Links =
