@@ -1,4 +1,4 @@
-All [[TLP|TLP Advanced Power Management for Linux]] settings are stored in the config file **/etc/default/tlp**. The [[default configuration|https://github.com/linrunner/TLP/blob/master/default]] provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
+All [[TLP|TLP Linux Advanced Power Management]] settings are stored in the config file **/etc/default/tlp**. The [[default configuration|https://github.com/linrunner/TLP/blob/master/default]] provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
 {{{
