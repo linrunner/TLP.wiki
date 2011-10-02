@@ -14,7 +14,7 @@ General hints:
 * Parameters ending on _BAT are effective when running on battery
 * Parameters containing blanks must be enclosed in double quotes ("") 
 * Some parameters are inactive by default; remove the leading '#' to activate
-
+<br>
 Settings marked with ''**ThinkPad'' need [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] and therefore work exclusively on ThinkPads.
 
 == General ==
@@ -24,17 +24,17 @@ To disable TLP set to 0 and reboot.
 
 == Kernel and File System ==
 
- DISK_IDLE_SECS_ON_AC=0
+ DISK_IDLE_SECS_ON_AC=0<br>
  DISK_IDLE_SECS_ON_BAT=2
 
-Activates kernel [http://www.thinkwiki.org/wiki/Laptop-mode laptop-mode] (values > 0). No changes needed.
+Activates [http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt  kernel laptop mode] (values > 0). No changes needed.
 
- MAX_LOST_WORK_SECS_ON_AC=15
+ MAX_LOST_WORK_SECS_ON_AC=15<br>
  MAX_LOST_WORK_SECS_ON_BAT=60
 
 Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
 
- SCHED_POWERSAVE_ON_AC=0
+ SCHED_POWERSAVE_ON_AC=0<br>
  SCHED_POWERSAVE_ON_BAT=1
 
 Reduce usage of cpu cores under low load conditions (1 = enabled, 0 = disabled). Does not work with all kernel versions / processors. No changes needed.
@@ -66,11 +66,11 @@ The command
 shows the ID's of all attached disks.
 
 === Advanced Power Management ===
- DISK_APM_LEVEL_ON_AC="254 254"
+ DISK_APM_LEVEL_ON_AC="254 254"<br>
  DISK_APM_LEVEL_ON_BAT="128 128"
 
 Set the "Advanced Power Management Level". Possible values range between 1 and 255:
-* 1 - max power saving / minimum performance <br/>'''Attention: may lead to increased wear and tear because of excessive read-write head unloading - recognizable by clicking noises.'''
+* 1 - max power saving / minimum performance <br/>'''Attention: may lead to increased disk drive wear and tear because of excessive read-write head unloading - recognizable by clicking noises.'''
 * 128 - compromise between power saving and wear (TLP standard setting on battery)
 * 254 - minimum power saving / max performance (TLP standard setting on ac)
 * 255 - aus (wird von manchen Festplatten nicht unterstützt)
@@ -80,7 +80,7 @@ Different values for multiple disks are separated with blanks.
 Solid state drives (SSD) don't support APM, therefore this setting is "don't care" for them and can remain on the default values.
 
 === Spin Down ===
- DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
+ DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"<br>
  DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
 
 Timeout value until the spindle motor stops when the disk is idle. Valid settings:
@@ -95,6 +95,7 @@ SSD's don't have moving parts, therefore this setting is "don't care" for them a
 <u>Hint:</u> stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk quite often. However for a 2nd disk in a swappable drive slot or the Ultrabay that is not accessed permanently, this setting may be useful.
 
 === Disk I/O Scheduler ===
+
  DISK_IOSCHED="deadline cfq"
 
 Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. Possible values:
@@ -106,7 +107,8 @@ Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. P
 Different values for multiple disks are separated with blanks.
 
 === SATA Aggressive Link Power Management === 
- SATA_LINKPWR_ON_AC=max_performance
+
+ SATA_LINKPWR_ON_AC=max_performance<br>
  SATA_LINKPWR_ON_BAT=min_power
 
 Sets the power management mode for the SATA links connecting disk and optical drives. Possible values:
@@ -116,7 +118,8 @@ Sets the power management mode for the SATA links connecting disk and optical dr
 
 == PCI Express Bus ==
 === Active State Power Management ===
- PCIE_ASPM_ON_AC=performance
+
+ PCIE_ASPM_ON_AC=performance<br>
  PCIE_ASPM_ON_BAT=powersave
 
 Sets PCIe ASPM power saving mode. Available on Ubuntu 10.10 / kernel 2.6.35 and above. Possible values:
@@ -129,7 +132,7 @@ Sets PCIe ASPM power saving mode. Available on Ubuntu 10.10 / kernel 2.6.35 and 
 == Graphics Cards ==
 === Radeon ===
 
- RADEON_POWER_PROFILE_ON_AC=high
+ RADEON_POWER_PROFILE_ON_AC=high<br>
  RADEON_POWER_PROFILE_ON_BAT=low
 
 Controls the graphics card's clock. Available on Ubuntu 10.10 / kernel 2.6.35 and above with radeon driver, not fglrx. Possible values:
@@ -253,127 +256,7 @@ For support purposes TLP provides a trace mode. To enable it add the following l
 For Reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] from the installation package.
 
 = Links =
-* [http://wiki.x.org/wiki/RadeonFeature radeon driver documentation] - see "KMS Power Management Options"
-
-
-
- # tlp - Parameters for power save
- 
- # Hint: some features are disabled by default, remove the leading # to enable them
- 
- # Set to 0 to disable/1 to enable TLP
- TLP_ENABLE=1
- 
- # Seconds laptop mode has to to wait after the disk goes idle before doing a sync.
- # Non-zero value enables, zero disables laptop mode.
- DISK_IDLE_SECS_ON_AC=0
- DISK_IDLE_SECS_ON_BAT=2
- 
- # Dirty page values (timeouts in secs).
- MAX_LOST_WORK_SECS_ON_AC=15
- MAX_LOST_WORK_SECS_ON_BAT=60
- 
- # Minimize number of used cpus/cores under light load conditions
- SCHED_POWERSAVE_ON_AC=0
- SCHED_POWERSAVE_ON_BAT=1
- 
- # Kernel NMI Watchdog
- # 0=disable (default, saves power) / 1=enable (for kernel debugging only)
- NMI_WATCHDOG=0
- 
- # Change CPU voltages aka "undervolting" - Kernel with PHC patch required
- # Freq:voltage pairs are written to /sys/devices/system/cpu/cpu0/cpufreq/phc_controls
- # CAUTION: only use this, if you thoroughly understand what you are doing!
- #PHC_CONTROLS="F:V F:V F:V F:V"
- 
- # Hard disk devices, separate multiple devices with spaces (default: sda).
- # Devices can be specified by disk id too (lookup with: tlp diskid).
- DISK_DEVICES="sda sdb"
- 
- # Hard disk advanced power management level: 1(max saving)..254(off)
- # Levels 1..127 spin down the disk.
- # Separate values for multiple devices with spaces.
- DISK_APM_LEVEL_ON_AC="254 254"
- DISK_APM_LEVEL_ON_BAT="128 128"
- 
- # Hard disk spin down timeout:
- # 0:        spin down disabled
- # 1..240:   timeouts from 5s to 20min (in units of 5s)
- # 241..251: timeouts from 30min to 5.5 hours (in units of 30min)
- # (see 'man hdparm' for details)
- #DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
- #DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
- 
- # Select i/o scheduler for the disk devices - possible values are 
- #   noop anticipatory deadline cfq (Default: cfq) 
- # Separate values for multiple devices with spaces.
- #DISK_IOSCHED="deadline cfq"
- 
- # SATA aggressive link power management (ALPM):
- # min_power/medium_power/max_performance
- SATA_LINKPWR_ON_AC=max_performance
- SATA_LINKPWR_ON_BAT=min_power
- 
- # PCI Express Active State Power Management (PCIe ASPM):
- # default/performance/powersave
- PCIE_ASPM_ON_AC=performance
- PCIE_ASPM_ON_BAT=powersave
- 
- # Radeon graphics clock speed (profile method): low/mid/high/auto/default
- # auto = mid on BAT, high on AC; default = use hardware defaults
- # (Kernel >= 2.6.35 only, not with fglrx driver!)
- RADEON_POWER_PROFILE_ON_AC=high
- RADEON_POWER_PROFILE_ON_BAT=low
- 
- # WiFi power saving mode: 1=disable/5=enable
- # (Kernel >= 2.6.32, some adapters only!)
- WIFI_PWR_ON_AC=1
- WIFI_PWR_ON_BAT=5
- 
- # Disable wake on lan: Y/N
- WOL_DISABLE=Y
- 
- # Enable audio power saving for Intel HDA, AC97 devices (timeout in secs).
- # A value of 0 disables / >=1 enables power save.
- SOUND_POWER_SAVE=1
- # Disable controller too (HDA only): Y/N
- SOUND_POWER_SAVE_CONTROLLER=Y
- 
- # Set to 1 to power off optical drive in UltraBay (ThinkPads only) 
- # when running on battery. A value of 0 disables this Feature (Default).
- # Drive can be powered on again by releasing (and reinserting) the
- # eject lever or by pressing the disc eject button on newer models.
- # Note: an UltraBay hard disk is never powered off.
- BAY_POWEROFF_ON_BAT=0
- # Optical drive device to power off (default sr0)
- BAY_DEVICE="sr0"
- 
- # Runtime Power Management for pci/spi/i2c bus devices 
- # (Kernel >= 2.6.35 only): on=disable/auto=enable
- RUNTIME_PM_ON_AC=on
- RUNTIME_PM_ON_BAT=on
- 
- # Set to 0 to disable/1 to enable usb autosuspend feature
- USB_AUTOSUSPEND=1
- 
- # Devices from the following list are excluded from usb autosuspend
- # (separate with spaces). Use lsusb to get the id's.
- # Note: input devices (usbhid) are excluded automatically
- #USB_BLACKLIST="1111:2222 3333:4444"
- 
- # Devices to disable on startup: bluetooth wifi wwan
- #DEVICES_TO_DISABLE_ON_STARTUP="bluetooth wifi wwan"
- 
- # Devices to disable on shutdown: bluetooth wifi wwan
- # (workaround for devices that are blocking shutdown)
- #DEVICES_TO_DISABLE_ON_SHUTDOWN="bluetooth wifi wwan"
- 
- # Battery charge thresholds (ThinkPad only, tp-smapi kernel module required)
- # Charging starts when the remaining capacity falls below the START_CHARGE_TRESH
- # value and stops when exceeding the STOP_CHARGE_TRESH value.
- # Main battery (values in %)
- #START_CHARGE_THRESH_BAT0=75
- #STOP_CHARGE_THRESH_BAT0=80
- # Ultrabay battery (values in %)
- #START_CHARGE_THRESH_BAT1=75
- #STOP_CHARGE_THRESH_BAT1=80
+* [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] – tp-smapi documentation (thinkwiki.org)
+* [http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt Laptop Mode] – kernel laptop mode documentation 
+* [http://wiki.x.org/wiki/RadeonFeature radeon driver documentation] – see "KMS Power Management Options"
+* [http://www.linux-phc.org/wiki/doku.php PHC wiki] – PHC documentation 
