@@ -1,14 +1,14 @@
-== Introduction ==
+= Introduction =
 <br>
-All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux TLP]'s settings are stored in the config file '''/etc/default/tlp'''. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical ultrabay drive and battery thresholds need to be activated explicitly.
+All of [https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux TLP]'s settings are stored in the config file '''/etc/default/tlp'''. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
  gksudo gedit /etc/default/tlp
  
 <u>Hint:</u> when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
-== Parameters ==
- 
+= Parameters =
+<br>
 General hints:
 * Parameters ending on _AC are effective with the power supply connected
 * Parameters ending on _BAT are effective when running on battery
@@ -17,12 +17,12 @@ General hints:
 
 Settings marked with ''**ThinkPad'' need [http://www.thinkwiki.org/wiki/Tp_smapi tp-smapi] and therefore work exclusively on ThinkPads.
 
-=== General ===
+== General ==
 
  TLP_ENABLE=1
 To disable TLP set to 0 and reboot.
 
-=== Kernel and File System ===
+== Kernel and File System ==
 
  DISK_IDLE_SECS_ON_AC=0
  DISK_IDLE_SECS_ON_BAT=2
@@ -30,7 +30,7 @@ Activates kernel [http://www.thinkwiki.org/wiki/Laptop-mode laptop-mode] (values
 
  MAX_LOST_WORK_SECS_ON_AC=15
  MAX_LOST_WORK_SECS_ON_BAT=60
-Timeout for writing unsaved data in file systems buffers to disk.
+Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
 
  SCHED_POWERSAVE_ON_AC=0
  SCHED_POWERSAVE_ON_BAT=1
@@ -39,17 +39,17 @@ Reduce usage of cpu cores under low load conditions (1 = enabled, 0 = disabled).
  NMI_WATCHDOG=0
 Activate kernel NMI watchdog timer (0 = disabled/save power, 1=enabled). A value of 1 is relevant for kernel debugging only.
 
-=== Undervolting ===
+== Undervolting ==
+<br>
+'''Hint: for users with advanced Linux skills only!'''
 
  PHC_CONTROLS="F:V F:V F:V F:V"
 
 Frequency/voltage ID pairs for the undervolting of Intel processors. Assumes that a kernel with [http://www.linux-phc.org/viewtopic.php?f=13&t=2 PHC patches] is installed. For more information see the [http://www.linux-phc.org/wiki/doku.php PHC wiki].
 
-'''Hint: for users with advanced Linux skills only!'''
+== Disks and Controllers ==
 
-=== Disks and Controllers ===
-
-==== Device Assignment ====
+=== Device Assignment ===
  DISK_DEVICES="sda sdb"
 Defines the disk devices the following parameters are effective for. Multiple devices are separated with blanks ("sda sdb"). 
 
@@ -59,7 +59,7 @@ The command
  tlp diskid
 shows the IDs of all attached disks.
 
-==== Advanced Power Management ====
+=== Advanced Power Management ===
  DISK_APM_LEVEL_ON_AC="254 254"
  DISK_APM_LEVEL_ON_BAT="128 128" 
 Set the "Advanced Power Management Level". Possible values range between 1 and 255:
@@ -72,7 +72,7 @@ Different values for multiple disks are separated with blanks.
 
 Solid state drives (SSD) don't support APM, therefore this setting is "don't care" for them and can remain on the default values.
 
-==== Spin Down Drive ====
+=== Drive Spin Down ===
  DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
  DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
 Timeout value until the spindle motor stops when the disk is idle. Valid settings:
@@ -86,7 +86,7 @@ SSD's don't have moving parts, therefore this setting is "don't care" for them a
 
 <u>Hint:</u> stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk really soon. However for a 2nd disk in a swappable drive slot or the Ultrabay that is not accessed permanently, this setting may be quite useful.
 
-==== I/O Scheduler ====
+=== Disk I/O Scheduler ===
  DISK_IOSCHED="deadline cfq"
 Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. Possible values:
 * cfq - Linux default, suggestion for conventional HDD's
@@ -96,7 +96,7 @@ Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. P
 
 Different values for multiple disks are separated with blanks.
 
-==== SATA Aggressive Link Power Management ==== 
+=== SATA Aggressive Link Power Management === 
  SATA_LINKPWR_ON_AC=max_performance
  SATA_LINKPWR_ON_BAT=min_power
 Sets the power management mode for the SATA links connecting disk and optical drives. Possible values:
@@ -104,8 +104,8 @@ Sets the power management mode for the SATA links connecting disk and optical dr
 * medium_power - compromise between power saving and performance
 * max_performance - minimum power saving / max performance
 
-=== PCI Express Bus ===
-==== Active State Power Management ====
+== PCI Express Bus ==
+=== Active State Power Management ===
  PCIE_ASPM_ON_AC=performance
  PCIE_ASPM_ON_BAT=powersave
 
@@ -116,8 +116,8 @@ Sets PCIe ASPM power saving mode. Available on Ubuntu 10.10 / kernel 2.6.35 and 
 
 <u>Hint:</u> may need kernel boot parameter <code>pcie_aspm=force</code> to work on kernel 3.0 and above
 
-=== Graphics Cards ===
-==== Radeon ====
+== Graphics Cards ==
+=== Radeon ===
  RADEON_POWER_PROFILE_ON_AC=high
  RADEON_POWER_PROFILE_ON_BAT=low
 Controls the graphics card's clock. Available on Ubuntu 10.10 / kernel 2.6.35 and above with radeon driver, not fglrx.
@@ -131,8 +131,8 @@ Possible values:
 
 '''Hint: this setting makes the display flicker briefly upon changing the power source.'''
 
-=== Netzwerk ===
-==== Wifi Power Management ====
+== Networking ==
+=== Wifi Power Management ===
  WIFI_PWR_ON_AC=1
  WIFI_PWR_ON_BAT=5
 Sets wifi power saving mode. Adapter support depends on kernel and driver. Possible values:
@@ -141,13 +141,12 @@ Sets wifi power saving mode. Adapter support depends on kernel and driver. Possi
 
 '''Hint: power save can cause an unreliable wifi link.'''
  
-==== Wake On LAN ====
+=== Wake On LAN ===
  WOL_DISABLE=Y
 * Y - enabled
 * N - disabled
 
-=== Sound ===
-
+== Audio ==
  SOUND_POWER_SAVE=1
 Timeout (in seconds) for the audio power saving mode (supports Intel HDA, AC97). A value of 0 disables power save.
  
@@ -157,7 +156,7 @@ Timeout (in seconds) for the audio power saving mode (supports Intel HDA, AC97).
 * Y - powers off the controller together with the sound chip
 * N - controller active permanently
 
-=== Drive Slot / Ultrabay === 
+== Drive Slot / Ultrabay ==
 
  BAY_POWEROFF_ON_BAT=0
 * 1 - power off the optical drive on battery
@@ -169,14 +168,14 @@ Device file for the optical drive (default: '''/dev/sr0''').
 * Power on the drive by operating the drive slot/Ultrabay releasing and reinserting the eject lever; on newer models push the media eject button 
 * Devices other than optical drives, i.e. hard disk drives, are not affected by this setting
 
-=== Run-Time Power Management ===
+== Run-Time Power Management ==
  RUNTIME_PM_ON_AC=on
  RUNTIME_PM_ON_BAT=on
 Controls [http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt run-time power management] for PCI/SPI/I2C bus devices. Available on Ubuntu 10.10 / kernel 2.6.35 and above. Possible values:
 * auto - enabled (power down idle devices)
 * on - disabled (devices powered on permanently)
 
-=== USB ===
+== USB ==
  USB_AUTOSUSPEND=1
 Set http://www.lesswatts.org/projects/devices-power-management/usb.php auto suspend mode] for all USB devices upon system start or a change of power source. Excluded are input devices like mice and keyboards. Possible values:
 * 1 - enable [
@@ -185,8 +184,7 @@ Set http://www.lesswatts.org/projects/devices-power-management/usb.php auto susp
  USB_BLACKLIST="1111:2222 3333:4444"
 Exclude USB devices from auto suspend mode. Useful for devices having trouble waking up from auto suspend. Use <code>lsusb</code> to determine the ID's. Multiple ID's are separated with blanks.
 
-
-=== System Start and Shutdown ===
+== System Start and Shutdown ==
  DEVICES_TO_DISABLE_ON_STARTUP="bluetooth wifi wwan"
 Disable builtin radio devices upon system start:
 * bluetooth 
@@ -200,7 +198,7 @@ Multiple devices are separated with blanks.
  DEVICES_TO_DISABLE_ON_SHUTDOWN="bluetooth wifi wwan"
 Disable builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
-=== Battery ''**ThinkPad'' ===
+== Battery ''**ThinkPad'' ==
 
  START_CHARGE_THRESH_BAT0=75 
  STOP_CHARGE_THRESH_BAT0=80
@@ -217,14 +215,15 @@ The default config file provides sample settings designed to minimize battery we
 
 For further questions concerning battery thresholds consult the [https://github.com/linrunner/TLP/wiki/TLP-FAQ TLP FAQ].
 
-=== Trace Mode ===
+== Trace Mode ==
+<br>
 For support purposes TLP provides a trace mode. To enable it add the following line to the configuration file:
  TLP_DEBUG="run rf pm usb sysfs"
 
-== Links ==
+= Links =
 * [http://wiki.x.org/wiki/RadeonFeature radeon driver documentation] - see "KMS Power Management Options"
 
-== Default Config File ==
+= Default Config File =
 For Reference: '''/etc/default/tlp''' from the installation package.
 
  # tlp - Parameters for power save
