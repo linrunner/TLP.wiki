@@ -7,4 +7,3 @@ TLP brings you the benefits of advanced power management for Linux without the n
 TLP does not replace but enhance the existing power management of your Linux installation. Dazu wird TLP beim Systemstart und bei jedem Wechsel der Stromquelle von Power Management aufgerufen und nimmt dann seine Einstellungen vor.
 
 **Please note:** TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
-
