@@ -10,8 +10,8 @@ TLP does not replace but enhance the existing power management of your Linux ins
 
 = Features =
 == Settings depending on the Power Source ==
-* Kernel laptop mode, dirty buffer params/file system commit 
-* Hard disk advanced power magement level, spin down timeout  and I/O scheduler (per disk)
+* Kernel laptop mode, dirty buffer params and file system commit timeout
+* Hard disk advanced power magement level, spin down timeout and I/O scheduler (per disk)
 * Wake on LAN (disable)
 * SATA aggressive link power management (ALPM)
 * PCI Express active state power management (PCIe ASPM) – Kernel 2.6.35 and above
