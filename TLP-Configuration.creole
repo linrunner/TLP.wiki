@@ -264,11 +264,11 @@ For reference see [[/etc/default/tlp|https://github.com/linrunner/TLP/blob/maste
 
 = Links =
 * [[I/O scheduling|http://en.wikipedia.org/wiki/I/O_scheduling]] – Wikipedia article
-* [[Laptop Mode|http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt]] – Kernel
+* [[Laptop Mode|http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt]] – Kernel laptop mode documentation
 * [[PCIe ASPM|http://www.lesswatts.org/projects/devices-power-management/pcie.php]] – PCI Express Active State Power Management
 * [[PHC wiki|http://www.linux-phc.org/wiki/doku.php]] – PHC documentation
 * [[Radeon driver documentation|http://wiki.x.org/wiki/RadeonFeature ]] – see "KMS Power Management Options"
-* [[rfkill|http://wireless.kernel.org/en/users/Documentation/rfkill]] – Kernel framework for switching raddio devices
+* [[rfkill|http://wireless.kernel.org/en/users/Documentation/rfkill]] – Kernel framework for switching radio devices
 * [[Run-time power management|http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt]] – Kernel documentation
 * [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] – tp-smapi documentation at thinkwiki.org
 * [[USB Auto Suspend|http://www.lesswatts.org/projects/devices-power-management/usb.php]] 
