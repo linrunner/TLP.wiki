@@ -249,11 +249,13 @@ For further questions concerning battery thresholds consult the [https://github.
 For support purposes TLP provides a trace mode. To enable it add the following line to the configuration file:
  TLP_DEBUG="run rf pm usb sysfs"
 
+== Default Config File ==
+For Reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] from the installation package.
+
 = Links =
 * [http://wiki.x.org/wiki/RadeonFeature radeon driver documentation] - see "KMS Power Management Options"
 
-= Default Config File =
-For Reference: '''/etc/default/tlp''' from the installation package.
+
 
  # tlp - Parameters for power save
  
