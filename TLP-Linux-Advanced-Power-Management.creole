@@ -4,6 +4,26 @@ Additional possibilities to save battery power are easily found on the web with 
 
 TLP brings you the benefits of advanced power management for Linux without the need to understand every technical detail.
 
-TLP does not replace but enhance the existing power management of your Linux installation. Dazu wird TLP beim Systemstart und bei jedem Wechsel der Stromquelle von Power Management aufgerufen und nimmt dann seine Einstellungen vor.
+TLP does not replace but enhance the existing power management of your Linux installation. TLP applies it's settings upon system startup and on every change of the power source.
 
 **Please note:** TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
+
+= Features =
+== Settings depending on the Power Source ==
+* Kernel laptop mode, dirty buffer params/file system commit 
+* Hard disk advanced power magement level, spin down timeout  and I/O scheduler (per disk)
+* Wake on LAN (disable)
+* SATA aggressive link power management (ALPM)
+* PCI Express active state power management (PCIe ASPM) – Kernel 2.6.35 and above
+* Radeon KMS power management – Kernel 2.6.35 and above, not fglrx
+* Wifi power saving mode –  depending on kernel/driver
+* Audio power saving mode – hda_intel, ac97
+* Runtime power management for pci/spi/i2c bus devices – Kernel 2.6.35 and above
+* USB autosuspend with blacklist
+* Untervolting of Intel processors – requires kernel with PHC-Patch
+* Battery charge thresholds – ThinkPads only
+* Power off optical drive in drive bay (on battery)
+
+== Additional functions ==
+* Wifi, bluetooth and wwan devices can be selectively disabled on system startup and shutdown
+* wwan state is restored after suspend/hibernate
