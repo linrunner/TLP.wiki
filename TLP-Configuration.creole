@@ -1,8 +1,4 @@
 = Configuration =
-<<TableOfContents(3)>>
-
-== Introduction ==
-
 All of [[TLP|https://github.com/linrunner/TLP/wiki/TLP-Advanced-Power-Management-for-Linux]]'s settings are stored in the config file **/etc/default/tlp**. The file installed by default (shown at the end of this document) provides optimized power saving out of the box. Some advanced features like turning off the optical drive and battery thresholds need to be activated explicitly.
 
 The config file can be changed with any text editor (root privilege is needed). For example:
@@ -12,7 +8,7 @@ gksudo gedit /etc/default/tlp
 
 <u>Hint:</u> when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
-== Parameters ==
+= Parameters =
 General hints:
 * Parameters ending on _AC are effective with the power supply connected
 * Parameters ending on _BAT are effective when running on battery
@@ -20,13 +16,13 @@ General hints:
 * Some parameters are inactive by default; remove the leading '#' to activate
 * Settings marked with //ThinkPad++// need [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] and therefore work exclusively on ThinkPads
 
-=== General ===
+== General ==
 {{{
  TLP_ENABLE=1
 }}}
 set to 0 to disable TLP (Reboot needed).
 
-=== Kernel and File System ===
+== Kernel and File System ==
 {{{
  DISK_IDLE_SECS_ON_AC=0
  DISK_IDLE_SECS_ON_BAT=2
@@ -47,15 +43,15 @@ Reduce usage of cpu cores under low load conditions (1 = enabled, 0 = disabled).
 }}}
 Activate kernel NMI watchdog timer (0 = disabled/save power, 1=enabled). A value of 1 is relevant for kernel debugging only.
 
-=== Undervolting ===
+== Undervolting ==
 **Hint:** advanced Linux skills are necessary to use this feature.
 {{{
   PHC_CONTROLS="F:V F:V F:V F:V"
 }}}
 Frequency/voltage ID pairs for the undervolting of Intel processors. Assumes that a kernel with [[PHC patches|http://www.linux-phc.org/viewtopic.php?f=13&t=2]] is installed. For more information see the [[PHC wiki|http://www.linux-phc.org/wiki/doku.php PHC]].
 
-=== Disks and Controllers ===
-==== Devices ====
+== Disks and Controllers ==
+=== Devices ===
 {{{
   DISK_DEVICES="sda sdb"
 }}}
@@ -70,7 +66,7 @@ The command
 }}}
 shows the ID's of all attached disks.
 
-==== Advanced Power Management ====
+=== Advanced Power Management ===
 {{{
   DISK_APM_LEVEL_ON_AC="254 254"
   DISK_APM_LEVEL_ON_BAT="128 128"
@@ -85,7 +81,7 @@ Different values for multiple disks are separated with blanks.
 
 Solid state drives (SSD) don't support APM, therefore this setting is "don't care" for them and can remain on the default values.
 
-==== Spin Down ====
+=== Spin Down ===
 {{{
   DISK_SPINDOWN_TIMEOUT_ON_AC="0 0"
   DISK_SPINDOWN_TIMEOUT_ON_BAT="0 0"
@@ -101,7 +97,7 @@ SSD's don't have moving parts, therefore this setting is "don't care" for them a
 
 **Hint:** stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk quite often. However for a 2nd disk in a swappable drive slot or the Ultrabay that is not accessed permanently, this setting may be useful.
 
-==== Disk I/O Scheduler ====
+=== Disk I/O Scheduler ===
 {{{
   DISK_IOSCHED="deadline cfq"
 }}}
@@ -113,7 +109,7 @@ Sets the [http://en.wikipedia.org/wiki/I/O_scheduling I/O scheduler] per disk. P
 
 Different values for multiple disks are separated with blanks.
 
-==== SATA Aggressive Link Power Management ====
+=== SATA Aggressive Link Power Management ===
 {{{
   SATA_LINKPWR_ON_AC=max_performance
   SATA_LINKPWR_ON_BAT=min_power
@@ -123,8 +119,8 @@ Sets the power management mode for the SATA links connecting disk and optical dr
 * medium_power - compromise between power saving and performance
 * max_performance - minimum power saving / max performance
 
-=== PCI Express Bus ===
-==== Active State Power Management ====
+== PCI Express Bus ==
+=== Active State Power Management ===
 {{{
   PCIE_ASPM_ON_AC=performance
   PCIE_ASPM_ON_BAT=powersave
@@ -136,8 +132,8 @@ Sets PCIe ASPM power saving mode. Available on Ubuntu 10.10 / kernel 2.6.35 and 
 
 **Hint:** may need kernel boot parameter {{{{pcie_aspm=force}}} to work on kernel 3.0 and above
 
-=== Graphics Cards ===
-==== Radeon ====
+== Graphics Cards ==
+=== Radeon ===
 {{{
   RADEON_POWER_PROFILE_ON_AC=high
   RADEON_POWER_PROFILE_ON_BAT=low
@@ -151,8 +147,8 @@ Controls the graphics card's clock. Available on Ubuntu 10.10 / kernel 2.6.35 an
 
 **Hint:** this setting makes the display flicker briefly upon changing the power source.
 
-=== Networking ===
-==== Wifi Power Management ====
+== Networking ==
+=== Wifi Power Management ===
 {{{
   WIFI_PWR_ON_AC=1
   WIFI_PWR_ON_BAT=5
@@ -163,14 +159,14 @@ Sets wifi power saving mode. Adapter support depends on kernel and driver. Possi
 
 **Hint:** power save can cause an unstable wifi link.
 
-==== Wake On LAN ====
+=== Wake On LAN ===
 {{{
   WOL_DISABLE=Y
 }}}
 * Y – enabled
 * N – disabled
 
-=== Audio ===
+== Audio ==
 {{{
   SOUND_POWER_SAVE=1
 }}}
@@ -184,7 +180,7 @@ Timeout (in seconds) for the audio power saving mode (supports Intel HDA, AC97).
 * Y – powers off the controller together with the sound chip
 * N – controller active permanently
 
-=== Drive Slot / Ultrabay ===
+== Drive Slot / Ultrabay ==
 {{{
   BAY_POWEROFF_ON_BAT=0
 }}}
@@ -199,7 +195,7 @@ Device file for the optical drive (default: ***/dev/sr0***).
 * Power on the drive by operating the drive slot/Ultrabay releasing and reinserting the eject lever; on newer models push the media eject button 
 * Devices other than optical drives, i.e. hard disk drives, are not affected by this setting
 
-=== Run-Time Power Management ===
+== Run-Time Power Management ==
 {{{
   RUNTIME_PM_ON_AC=on
   RUNTIME_PM_ON_BAT=on
@@ -208,11 +204,11 @@ Controls [[run-time power management|http://www.mjmwired.net/kernel/Documentatio
 * auto – enabled (power down idle devices)
 * on – disabled (devices powered on permanently)
 
-=== USB ===
+== USB ==
 {{{
   USB_AUTOSUSPEND=1
 }}}
-Set [http://www.lesswatts.org/projects/devices-power-management/usb.php auto suspend mode] for all USB devices upon system start or a change of power source. Excluded are input devices like mice and keyboards. Possible values:
+Set [[auto suspend mode|http://www.lesswatts.org/projects/devices-power-management/usb.php]] for all USB devices upon system start or a change of power source. Excluded are input devices like mice and keyboards. Possible values:
 * 1 – enable
 * 0 – disable
 {{{
@@ -220,7 +216,7 @@ Set [http://www.lesswatts.org/projects/devices-power-management/usb.php auto sus
 }}}
 Exclude USB devices from auto suspend mode. Useful for devices having trouble waking up from auto suspend. Use <code>lsusb</code> to determine the ID's. Multiple ID's are separated with blanks.
 
-=== System Start and Shutdown ===
+== System Start and Shutdown ==
 {{{
   DEVICES_TO_DISABLE_ON_STARTUP="bluetooth wifi wwan"
 }}}
@@ -237,7 +233,7 @@ Multiple devices are separated with blanks.
 }}}
 Disable builtin radio devices upon system shutdown. May be used as a workaround when radio devices block the shutdown process. Possible values are as above.
 
-=== Battery //ThinkPad++// ===
+== Battery //ThinkPad++// ==
 {{{
   START_CHARGE_THRESH_BAT0=75 
   STOP_CHARGE_THRESH_BAT0=80
@@ -256,7 +252,7 @@ The default config file provides sample settings designed to minimize battery we
 
 For further questions concerning battery thresholds consult the [https://github.com/linrunner/TLP/wiki/TLP-FAQ TLP FAQ].
 
-=== Trace Mode ===
+== Trace Mode ==
 For support purposes TLP provides a trace mode. To enable it add the following line to the configuration file:
 {{{
   TLP_DEBUG="run rf pm usb sysfs"
@@ -266,7 +262,6 @@ For support purposes TLP provides a trace mode. To enable it add the following l
 For reference see [https://github.com/linrunner/TLP/blob/master/default /etc/default/tlp] as contained in the installation package.
 
 = Links =
-
 * [[I/O scheduling|http://en.wikipedia.org/wiki/I/O_scheduling]] – Wikipedia article
 * [[Laptop Mode|http://www.mjmwired.net/kernel/Documentation/laptops/laptop-mode.txt]] – Kernel documentation 
 * [[PHC wiki|http://www.linux-phc.org/wiki/doku.php]] – PHC documentation
