@@ -1,6 +1,8 @@
-With each release cycle Linux kernel and distributions implement new improvements in terms of laptop power management. Therefore even plain standard installations can show quite good results.
+Welcome to TLP!
 
-Additional possibilities to save battery power are easily found on the web with the search engine of your choice. But selecting the right solutions for your particular hardware and linux flavour from the myriad of wikis, blogs and forums is much more difficult and often requires advanced linux knowledge on behalf of the user.
+With each release cycle the Linux kernel and the distributions implement new improvements in terms of laptop power management. Therefore even plain standard installations can show quite good results.
+
+Additional possibilities to save battery power are easily found on the web with the search engine of your choice. But selecting the right solutions for your particular hardware and Linux flavour from the myriad of wikis, blogs and forums is much more difficult and often requires advanced Linux knowledge on behalf of the user.
 
 TLP brings you the benefits of advanced power management for Linux without the need to understand every technical detail.
 
@@ -30,8 +32,8 @@ TLP does not replace but enhance the existing power management of your Linux ins
 
 = Installation =
 == Prerequisites ==
-* User specific power saving settings and scripts – for example in **/etc/rc.local** – have been removed, otherwise expect unpredictable results
-* **laptop-mode-tools** is //not// installed
+* Please remove user specific power save settings and scripts (for example in **/etc/rc.local**), otherwise expect unpredictable results
+* Please remove **laptop-mode-tools**
 
 == Ubuntu 10.04 – 11.10 ==
 Add the [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your package sources with the commands: 
@@ -138,11 +140,187 @@ All TLP settings are stored in the config file **/etc/default/tlp** – see [[TL
 sudo tlp start
 }}}
 
+= Terminal Commands =
+**Arch / Debian / Gentoo / openSUSE:** all commands described in this section, that are shown with {{{sudo}}}, may be executed without {{{sudo}}} in a root shell.
+
+== wifi, bluetooth, wwan ==
+Enable, disable or check the state of builtin wifi, bluetooth and wwan (UMTS) radios:
+{{{
+wifi [ on | off | toggle ]
+}}}
+**Hint:** for Intel 2200bg and 2915abg cards call the command with {{{sudo}}} or in a root shell.
+{{{
+bluetooth [ on | off | toggle ]
+}}}
+{{{
+ wwan [ on | off | toggle ]
+}}}
+
+**Prerequisite:** the radio device must be supported by the kernel [[rfkill  framework|http://wireless.kernel.org/en/users/Documentation/rfkill]] (except Intel 2200/2915). This may be checked with 
+{{{
+rfkill list
+}}}
+
+== tlp-stat ==
+Status report with all active settings:
+{{{
+sudo tlp-stat
+}}}
+
+== tlp ==
+=== Apply Settings  ====
+(according to the actual power source)
+{{{
+sudo tlp start
+}}}
+
+=== Apply Battery Settings ===
+(ignoring the actual power source)
+{{{
+sudo tlp bat
+}}}
+
+=== Apply AC Settings ==
+(ignoring the actual power source)
+{{{
+sudo tlp ac
+}}}
+
+=== Apply Wifi Power Save Settings ====
+(for supported kernels / adapters only)
+{{{
+sudo tlp wifi
+}}}
+
+=== Apply Auto Suspend for all attached USB Devices ===
+(except input and blacklisted devices)
+{{{
+sudo tlp usb
+}}}
+
+=== Power off Optical Drive in Drive Slot or Ultrabay ===
+{{{
+sudo tlp bayoff
+}}}
+
+**Hints:**
+* Re-power the drive by releasing and reinserting the drive slot/Ultrabay eject lever; on newer models push the media eject button 
+* Devices other than optical drives – in particular hard disk drives – are //not affected// by this command
+
+=== Discharge Battery on AC Power ===
+//ThinkPads only//
+
+This is used to recalibrate the battery.
+{{{
+sudo tlp discharge [ BAT0 | BAT1 ]
+}}}
+{{{BAT0}}} selects the main battery, {{{BAT1}}} the auxiliary/Ultrabay battery for discharge. The command continously shows remaining capacity and estimated discharge time. Discharging may be stopped at any time with Ctrl+C.
+
+**Hints:**
+* The command terminates automatically when the battery is discharged completely
+* The command needs the ac power supply plugged in
+* Normal use of the ThinkPad is possible during the discharge process 
+* When encountering problems, see [[TLP FAQ]]
+
+=== Change Battery Charge Thresholds (temporarily) ===
+//ThinkPads only//
+{{{
+sudo tlp setcharge [ START_THRESH STOP_THRESH [ BAT0 | BAT1 ] ]
+}}}
+Sets the thresholds to the given values. Valid thresholds range from 1 bis 100; START_THRESH must be below STOP_THRESH - 3. Without parameters the configured settings for the main battery (BAT0) are applied.
+
+Upon reboot, thresholds are reset to the configured settings.
+
+=== Set Battery Charge Thresholds to Factory Settings (temporarily) ===
+//ThinkPads only//
+{{{
+sudo tlp fullcharge [ BAT0 | BAT1 ]
+}}}
+Sets the thresholds to 96 / 100% (charge the battery to full capacity).
+
+Upon reboot, thresholds are reset to the configured settings.
+
+=== Recalibrate Battery ===
+//ThinkPads only//
+
+**Hint:** the recalibration process resets the capacity information in the battery pack. It cannot repair defective battery cells.
+
+With the power supply attached, set the thresholds to factory defaults
+{{{
+sudo tlp fullcharge [ BAT0 | BAT1 ]
+}}}
+and discharge the battery completely with
+{{{
+sudo tlp discharge [ BAT0 | BAT1 ]
+}}}
+
+=== Disk ID ===
+{{{
+tlp diskid
+}}}
+Shows the ID's of all attached disk drives.
+
+=== Status Report ===
+{{{
+sudo tlp stat
+}}}
+is an alias to {{{tlp-stat}}}.
+
+=== run-on-ac, run-on-bat ===
+Conditional execution of commands depending on the actual power source:
+{{{
+run-on-ac  command parameter ...
+run-on-bat command parameter ...
+}}}
+
+== Manpages ==
+Manpages exist for all TLP commands:
+{{{
+man command
+}}}
+
+= License =
+TLP is licensed under the [[GPL version 2|http://www.gnu.org/licenses/gpl-2.0.txt]]. Sources can be obtained from [[github|https://github.com/linrunner/TLP]] or the [[PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (**tlp_VERSION.tar.gz**).
+
+= Ports =
+TLP is available packaged for Ubuntu, Debian, Arch Linux and openSUSE. You're welcome if you want to package TLP for other distributions, please take a look at the [[TLP Developer Documentation]].
+
+= Support =
+When asking for support, always provide the following outputs (on battery):
+{{{
+egrep -v '^#|^\s*$' /etc/default/tlp
+sudo tlp-stat
+}}}
+
+== Trace Mode ==
+To analyze suspected problems in TLP more closely, activate trace mode in **/etc/default/tlp**:
+{{{
+TLP_DEBUG="run rf pm usb sysfs"
+}}}
+
+The accumulated trace data may be read at any time with
+{{{
+grep "tlp" /var/log/debug
+}}}
+
+In case the trace output is missing, you have to modify your **rsyslogd** configuration. Create the file **/etc/rsyslog.d/90-debug.conf** containing
+{{{
+*.=debug;\
+        auth,authpriv.none;\
+        news.none;mail.none     -/var/log/debug
+}}}
+and restart the daemon
+{{{
+sudo /etc/init.d/rsyslog restart
+}}}
+
 = Links =
 
 == TLP ==
+* [[TLP Changelog|https://github.com/linrunner/TLP/blob/master/debian/changelog]]
 * [[TLP Configuration]]
 * [[TLP FAQ]]
 * [[TLP Developer Documentation]]
-
-
+* [[TLP Source Code|https://github.com/linrunner/TLP]]
+* [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]]
+* [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Documentation in German
