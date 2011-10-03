@@ -318,9 +318,9 @@ sudo /etc/init.d/rsyslog restart
 
 == TLP ==
 * [[TLP Changelog|https://github.com/linrunner/TLP/blob/master/debian/changelog]]
-* [[TLP Configuration]]
+* [[TLP Configuration]] – Settings
 * [[TLP FAQ]]
-* [[TLP Developer Documentation]]
-* [[TLP Source Code|https://github.com/linrunner/TLP]]
-* [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]]
+* [[TLP Developer Documentation]] – Packaging instructions
+* [[TLP Source Code|https://github.com/linrunner/TLP]] – git repository at Github.com
+* [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]] – Packages for Ubuntu and Debian
 * [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Documentation in German

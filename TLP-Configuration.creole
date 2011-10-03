@@ -265,9 +265,9 @@ For reference see [[/etc/default/tlp|https://github.com/linrunner/TLP/blob/maste
 = Links =
 
 == TLP ==
-* [[TLP Linux Advanced Power Management]] – Project home page
+* [[TLP Linux Advanced Power Management]] – Project home page, installation instructions and user documentation
 * [[TLP FAQ]]
-* [[TLP Developer Documentation]]
+* [[TLP Developer Documentation]] – Packaging instructions
 
 == Other ==
 * [[I/O scheduling|http://en.wikipedia.org/wiki/I/O_scheduling]] – Wikipedia article
