@@ -8,6 +8,8 @@ TLP brings you the benefits of advanced power management for Linux without the n
 
 TLP does not replace but enhance the existing power management of your Linux installation. TLP applies it's settings upon system startup and on every change of the power source.
 
+TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're welcome if you want to package TLP for other distributions – please take a look at the [[TLP Developer Documentation]].
+
 **Please note:** TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
 
 = Features =
@@ -128,14 +130,11 @@ Install the above packages with the following command (in a root shell):
 zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool powertop
 }}}
 
+= Configuration =
+All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]].
+
 = Start =
 TLP settings are effective after the next reboot. To apply them immediately use:
-{{{
-sudo tlp start
-}}}
-
-= Configuration =
-All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]]. Changes may be applied without reboot:
 {{{
 sudo tlp start
 }}}
@@ -280,10 +279,7 @@ man command
 }}}
 
 = License =
-TLP is licensed under the [[GPL version 2|http://www.gnu.org/licenses/gpl-2.0.txt]]. Sources can be obtained from [[github|https://github.com/linrunner/TLP]] or the [[PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (**tlp_VERSION.tar.gz**).
-
-= Ports =
-TLP is available packaged for Ubuntu, Debian, Arch Linux and openSUSE. You're welcome if you want to package TLP for other distributions, please take a look at the [[TLP Developer Documentation]].
+TLP is licensed under the [[GPL version 2|http://www.gnu.org/licenses/gpl-2.0.txt]]. To obtain the sources, please take a look at the [[TLP Developer Documentation]].
 
 = Support =
 When asking for support, always provide the following outputs (on battery):
@@ -293,7 +289,7 @@ sudo tlp-stat
 }}}
 
 == Trace Mode ==
-To analyze suspected problems in TLP more closely, activate trace mode in **/etc/default/tlp**:
+To examine suspected problems in TLP more closely, activate trace mode in **/etc/default/tlp**:
 {{{
 TLP_DEBUG="run rf pm usb sysfs"
 }}}

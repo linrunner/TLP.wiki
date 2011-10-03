@@ -1,11 +1,6 @@
-**+++ UNDER CONSTRUCTION +++**
-
 This document addresses programmers and packagers and is intended to support packaging of TLP for Linux distributions.
 
 If you just want to //install and use// TLP, please continue reading [[here|TLP Linux Advanced Power Management]].
-
-= Introduction =
-TLP consists - aside from manpages and docs - of POSIX compatible shell scripts (i.e. without bash extensions).
 
 = Get the Source Code =
 TLP's source code is available on [[Github.com|https://github.com/linrunner/TLP]]; obtain the current version with:
@@ -25,12 +20,14 @@ tar --exclude=debian --exclude=.git -cvz -f tlp-VERSION.tar.gz tlp-VERSION/
 
 = Components =
 
-|=File |=Target directory |=Purpose |
+TLP consists - aside from manpages and docs - solely of POSIX compatible shell scripts (i.e. without bash extensions).
+
+|=File |=Target directory or file |=Purpose |
 | 49bay | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the drive slot/Ultrabay optical drive. It is called by pm-utils before suspend and upon resume. |
 | 49wwan | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the builtin wwan (UMTS) adapter. It is called by pm-utils before suspend and upon resume. |
 | default | /etc/default/ | TLP settings file |
 | tlp | /usr/sbin/ | TLP main program |
-| tlp.desktop | /etc/xdg/autostart/ | Autostart on graphical user login (currently not used) |
+| tlp.desktop | /etc/xdg/autostart/ | Autostart on graphical user login (currently without function) |
 | tlp-functions | /usr/lib/tlp-pm/ | TLP main function library |
 | tlp-ifup | /etc/networking/if-up.d/ | Script to re-enable wifi power save and re-enable usb autosuspend:\\– should be called every time a wifi or wwan (UMTS) interface comes up\\– Target dir and the script itself may need distribution specific changes |
 | tlp.init | /etc/init.d/tlp | SysV init script: switches off radio devices and sets the battery thresholds. |
@@ -53,7 +50,7 @@ tar --exclude=debian --exclude=.git -cvz -f tlp-VERSION.tar.gz tlp-VERSION/
 | debian/changelog | TLP's changelog |
 | debian/tlp.postinst | Post install script – see section "Install Scripts" below |
 | debian/tlp.postrm | Post remove script – see section "Install Scripts" below |
-**Table 2:** Debian specific package metadata – the content of these files may be useful as input for packaging.
+**Table 2:** Debian specific package metadata – the contents of these files may be useful as input for packaging
 
 = Dependencies =
 TLP depends on the tools descibed below. They should be implemented as package dependencies.
@@ -103,7 +100,7 @@ Needed to implement battery charge thresholds on ThinkPads. tp-smapi consists of
 = System Startup =
 The package install process must link the SysV init script **tlp.init** i.e. **/etc/init.d/tlp** to the necessary runlevels by means of the target distribution. In case the target distribution does not support SysV, you have to program a distribution specific script that implements the relevant parts from **tlp.init**.
 
-== Installation Scripts ==
+= Installation Scripts =
 As already mentioned in the "pm-utils" section above, it is necessary to disable pm-utils's scripts located in **/usr/lib/pm-utils/power.d/**. To achieve this, an empty script with identical name is put in **/etc/pm/power.d/**.  For simplicity's sake this is done with symlinks to **/usr/lib/tlp-pm/tlp-nop**.
 
 **Important:** the symlinks must be removed when uninstalling the TLP package.
@@ -133,7 +130,7 @@ done
 }}}
 
 = Testing =
-Installed packages shuold be tested with trace mode:
+Installed packages should be tested with trace mode:
 {{{
 TLP_DEBUG="run rf pm usb sysfs path"
 }}}
@@ -142,7 +139,7 @@ See [[TLP|TLP Linux Advanced Power Management]], section "Trace Mode".
 = Currently available Packages and Ports =
 * Debian/Ubuntu – Package: [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]] (maintained by TLP's author)
 * Arch Linux – Package: [[AUR|http://aur.archlinux.org/packages.php?ID=48464]]; Installation instructions:  [[Arch Wiki|https://wiki.archlinux.org/index.php/Tlp]]
-* Gentoo – Overlay: [https://github.com/downloads/dywisor/tlp-portage/tlp-portage.xml]; Installation instructions: [[Gentoo Wiki|http://de.gentoo-wiki.com/wiki/TLP]] (in German)
+* Gentoo – Overlay: [[https://github.com/downloads/dywisor/tlp-portage/tlp-portage.xml]]; Installation instructions: [[Gentoo Wiki|http://de.gentoo-wiki.com/wiki/TLP]] (in German)
 * openSUSE – Package: [[openSUSE Build Service|https://build.opensuse.org/package/show?package=tlp&project=home%3Acdersch%3ATLP]]
 
 = Links =
