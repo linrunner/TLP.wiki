@@ -1,1 +1,192 @@
-**++ Place holder ++**
+This document answers frequently asked questions about [[TLP|TLP Linux Advanced Power Management]].
+
+
+== Installation and Configuration ==
+
+=== Does TLP run on my Laptop (not a ThinkPad)? ===
+TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
+
+=== How can I change TLP's Settings? ===
+See [[TLP Configuration]].
+
+=== Does TLP work on Kubuntu, Xubuntu and the like? ===
+Yes, all features of TLP are independent of the desktop environment.
+
+=== Why do my TLP Settings not apply correctly in Kubuntu (KDE)? ===
+**Symptom:** on battery the ac settings are effective and vice versa.
+
+**Cause:** power profile settings have been changed in //"System Settings → Power Management → Edit Profile"//. 
+
+**Solution:** prerequisite for TLP is the correct setting of //"Enable system power saving"// in the //"CPU and System"// tab:
+* Profile //"Powersave"// (default for battery): checked
+* Profile //"Performance"// (default for ac): not checked
+
+Apply accordingly to user generated profiles.
+
+=== Does TLP work with older versions of Ubuntu? ===
+Possibly. There is not support however.
+
+=== Does TLP work with Linux Mint? ===
+Yes. **Please note:** TLP is not tested with Linux Mint by the author.
+
+For Linux Mint Debian Edition (LMDE) see Debian (question below).
+
+=== Does TLP work with Debian? ===
+Yes, with Debian 6.0 "Squeeze" and above.
+
+=== May I use the openSUSE RPM with Fedora? ===
+No. The package installation aborts with an error condition.
+
+=== Does TLP work with other Linux distros? ===
+Possibly. There is no support however.
+
+You can try to install the source tarball from the [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (**tlp_VERSION.tar.gz**):
+{{{
+tar xfvz tlp_VERSION.tar.gz
+cd tlp-VERSION
+
+# as root
+make install 
+chkconfig --add tlp # or the distro specific command to enable a service
+}}}
+
+
+== Disk Drives ==
+
+=== Why is my hard disk drive parking the read-write heads so frequently (clicking noises)? ===
+The APM setting for battery mode
+{{{
+DISK_APM_LEVEL_ON_BAT=128
+}}}
+corresponds to the Ubuntu default and should cause no problems. Unfortunately the drive manufacturers interpret the APM levels quite spaciously to save power. 
+
+**Solution:** try values > 128. See [[TLP Configuration]], section "Advanced Power Management".
+
+=== Why doesn't my hard disk drive spin down? ===
+Stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk frequently. There is no real solution for this other than changing many applications and daemons.
+
+=== How can I stop my 2nd hard disk drive? ===
+To spin down after 1 minute (= **12** · 5 seconds) idle time use:
+{{{
+DISK_SPINDOWN_TIMEOUT_ON_AC="0 12"
+DISK_SPINDOWN_TIMEOUT_ON_BAT="0 12"
+}}}
+See [[TLP Configuration]], section "Spin Down".
+
+
+== Graphics ==
+
+=== Why does my display flicker upon changing the power source? ===
+This is caused by the radeon power profile (driver radeon only, kernel 2.6.35 an above). To disable the setting use:
+{{{
+RADEON_POWER_PROFILE_ON_AC=default
+RADEON_POWER_PROFILE_ON_BAT=default
+}}}
+See [[TLP Configuration]], section "Radeon".
+
+
+== Audio ==
+When encountering problems with the sound output, for example clicking noises, try to disable audio power save:
+{{{
+SOUND_POWER_SAVE=0
+}}}
+See [[TLP Configuration]], section "Audio".
+
+
+== Powertop ==
+
+=== Why does Powertop suggest more power saving settings with TLP already running? ===
+Powertop's suggestions need some "interpretation":
+
+**Message "SATA ALPM link power"**
+
+Some laptops refuse ALPM for particular SATA links. It is impossible to change from {{{max_performance}}} to {{{min_power}}}. One cause may be an open link to the docking stations drive bay (when not docked).
+
+Workaround for X-Series ThinkPads: enter BIOS setup. Go to //"Security → IO Port Access"// and change Ultrabay access to //"disabled"//. Saves approx. 0.4 W.
+
+**Message "Wifi powersave"**
+
+For some wifi cards – for instance the Intel 3945abg – the Linux kernel does not support wifi power save. This can bee seen in the {{{tlp-stat}}} output:
+{{{
+wlan0(iwl3945): power management = off (disabled by kernel)
+}}}
+
+**Message "USB autosuspend"**
+
+* TLP intentionally exempts input devices (HID) from auto suspend
+* With active WWAN/UMTS connections, powertop gives false hints about auto suspend
+
+**Message "HD audio powersave"**
+
+Probably incorrect suggestion by powertop
+
+
+== Battery ==
+
+=== Why is my battery charged up to 100% – ignoring the charge thresholds? ===
+Possible causes are:
+
+**Laptop is not a ThinkPad**
+
+All battery features in TLP work only with ThinkPads.
+
+**tp-smapi is not installed**
+
+See [[TLP|TLP Linux Advanced Power Management]], section "Installation" for your distro.
+
+**Kernel module tp_smapi is not loaded**
+
+Try to load manually with
+{{{
+sudo modprobe -v tp_smapi
+}}}
+and check [[tp-smapi Troubleshooting|http://www.thinkwiki.org/wiki/Tp_smapi#Troubleshooting]] for a solution matching  the error message.
+
+**Battery has been removed**
+
+By removing (and re-inserting) the battery the charge thresholds are reset to factory settings (96 / 100%). To restore TLP's settings the following two steps are needed:
+* Restart system
+* Shutdown and power off system
+
+Or use
+{{{
+sudo tlp setcharge
+}}}
+See [[TLP|TLP Linux Advanced Power Management]], section "Change Battery Charge Thresholds (temporarily)".
+
+=== My battery does not charge after recalibration with tlp discharge, shows X% remaining capacity constantly ===
+Most probable cause: battery is defect (and was it even before the recalibration attempt).
+
+
+== Drive Slot / Ultrabay ==
+
+=== Why is the optical drive not powered off on battery? ===
+Possible causes are:
+
+**ThinkPad without Ultrabay**
+
+SL/Edge models for instance.
+
+**Incompatible Laptop**
+
+At the time of writing this functionality is tested with ThinkPads only.
+
+
+= Features excluded from TLP intentionally =
+
+* Backlight brightness: this would conflict with existing desktop functionality such as the gnome power manager
+* CPU frequency control (governor): most distributions use the ondemand governor as default. Changes do not save battery power. See kernel developer Matthew Garrett's [[blog|http://www.codon.org.uk/~mjg59/power/good_practices.html]] to learn about the background of this.
+* Fan Control: solutions for ThinkPads exist – see [[thinkfan|http://thinkfan.sourceforge.net]] or [[tpfanco|http://code.google.com/p/tpfanco/]].
+
+= Links =
+
+== TLP ==
+* [[TLP Linux Advanced Power Management]] – Project home page
+* [[TLP Configuration]]
+* [[TLP Developer Documentation]]
+
+== Other ==
+* [[Matthew Garrett's blog|http://www.codon.org.uk/~mjg59/power/good_practices.html]] – on power saving
+* [[thinkfan|http://thinkfan.sourceforge.net]] - simple fan control program (for ThinkPads)
+* [[tpfanco|http://code.google.com/p/tpfanco/]] - fan control software with gui (for ThinkPads)
+

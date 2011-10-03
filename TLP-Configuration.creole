@@ -95,7 +95,7 @@ Different values for multiple disks are separated with blanks.
 
 SSD's don't have moving parts, therefore this setting is "don't care" for them and can remain disabled.
 
-**Hint:** stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk quite often. However for a 2nd disk in a swappable drive slot or the Ultrabay that is not accessed permanently, this setting may be useful.
+**Hint:** stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk frequently. However for a 2nd disk in a swappable drive slot or the Ultrabay that is not accessed permanently, this setting may be quite useful.
 
 === Disk I/O Scheduler ===
 {{{
