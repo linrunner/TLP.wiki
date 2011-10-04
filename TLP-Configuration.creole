@@ -35,7 +35,7 @@ Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
   SCHED_POWERSAVE_ON_AC=0
   SCHED_POWERSAVE_ON_BAT=1
 }}}
-Reduce usage of cpu cores under low load conditions (1 = enabled, 0 = disabled). Does not work with all kernel versions / processors. No changes needed.
+Minimize number of used cpu cores/threads under light load conditions (1 = enabled, 0 = disabled). Depends on processor model.
 {{{
   NMI_WATCHDOG=0
 }}}
@@ -223,7 +223,7 @@ Exclude USB devices from auto suspend mode. Useful for devices having trouble wa
 Disables //builtin// radio devices upon system start:
 * bluetooth 
 * wifi – Wireless LAN
-* wwan – UMTS
+* wwan – Wireless Wide Area Network (UMTS)
 
 Multiple devices are separated with blanks.
 
