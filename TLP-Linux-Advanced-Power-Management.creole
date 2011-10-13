@@ -16,7 +16,7 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 == Settings depending on the Power Source ==
 * Kernel laptop mode, dirty buffer params and file system commit timeout
 * Power aware process scheduler for multi-core/multi-threading
-* Hard disk advanced power magement level (per disk)
+* Hard disk advanced power magement level and spin down timeout (per disk)
 * SATA aggressive link power management (ALPM)
 * PCI Express active state power management (PCIe ASPM) – Kernel 2.6.35 and above
 * Runtime power management for pci/spi/i2c bus devices – Kernel 2.6.35 and above
@@ -25,10 +25,10 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 * Power off optical drive in drive bay (on battery)
 
 == Additional functions ==
-* Hard disk spin down timeout and I/O scheduler (per disk)
+* I/O scheduler (per disk)
 * USB autosuspend with blacklist
 * Audio power saving mode – hda_intel, ac97
-* Disable Wifi, bluetooth or WWAN devices upon system startup and shutdown
+* Disable integrated Wifi, bluetooth or WWAN devices upon system startup and shutdown
 * Disable Wake On LAN
 * WWAN state is restored after suspend/hibernate
 * Untervolting of Intel processors – requires kernel with PHC-Patch
@@ -41,6 +41,8 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 * Please remove **laptop-mode-tools**
 
 == Ubuntu 10.04 – 11.10 ==
+//as well as Linux Mint 9 – 12, but not LMDE (see Debian)//
+
 Add the [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your package sources with the commands: 
 {{{
 sudo add-apt-repository ppa:linrunner/tlp
@@ -59,7 +61,9 @@ The above packages may be installed via package management tools (Ubuntu Softwar
 sudo apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
 }}}
 
-== Debian 6.0 ==
+== Debian 6.0 and higher ==
+//as well as Linux Mint Debian Edition (LMDE)//
+
 Execute the following steps in a root shell.
 
 Add a line for the package repository [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your **/etc/apt/sources.list**:
@@ -322,4 +326,4 @@ sudo /etc/init.d/rsyslog restart
 * [[TLP Developer Documentation]] – Packaging instructions
 * [[TLP Source Code|https://github.com/linrunner/TLP]] – git repository at Github.com
 * [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]] – Packages for Ubuntu and Debian
-* [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Documentation in German
+* [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Dokumentation in Deutsch
