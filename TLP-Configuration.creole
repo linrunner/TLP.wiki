@@ -35,7 +35,7 @@ Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
   SCHED_POWERSAVE_ON_AC=0
   SCHED_POWERSAVE_ON_BAT=1
 }}}
-Minimize number of used cpu cores/threads under light load conditions (1 = enabled, 0 = disabled). Depends on processor model.
+Minimize number of used cpu cores/hyper-threads under light load conditions (1 = enabled, 0 = disabled). Depends on processor model.
 {{{
   NMI_WATCHDOG=0
 }}}
