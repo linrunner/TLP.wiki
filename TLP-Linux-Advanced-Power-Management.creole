@@ -137,6 +137,44 @@ Install the above packages with the following command (in a root shell):
 zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool powertop
 }}}
 
+= Kernel Boot Options =
+Starting with kernel 2.6.39/3.0 some advanced power saving techniques have been disabled by default due to stability problems on particular hardware, leading to a substantial increase in power consumption – especially on current models with Sandy Bridge cpu/chipset. This section shows kernel boot options to re-activate the techniques in question.
+
+**Important: use of these options may cause instabilities or display problems on some systems. Thus they should be applied by experienced Linux users only.**
+
+== Intel Graphics (Kernel 3.0 and above) ==
+**i915.i915_enable_rc6=1**
+
+Enables RC6 power saving for Intel graphics chips. Significant savings potential on Sandy Bridge hardware. May lead to graphics freezes.
+
+**i915.i915_enable_fbc=1**
+
+Enables frame buffer compression. May result in incomplete display redraws when using a composite window manager   (Compiz, KWin).
+
+== General (Kernel 2.6.39 and above) ==
+**pcie_aspm=force**
+
+Enables PCIe Active State Power Management (see according section in [[TLP Configuration]]). May cause system freezes.
+ 
+**acpi=noirq**
+
+Disables PCI IRQ routing by the kernel ACPI subsystem (BIOS defaults are used instead). May cause system freezes.
+
+== Boot Manager Configuration ==
+Current distributions use the GRUB2 boot manager. Add the desired boot options in **/etc/default/grub** (example)
+{{{
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash i915.i915_enable_rc6=1"
+}}}
+Separate multiple options with blanks.
+
+Activate the changes with
+{{{
+sudo update-grub
+}}}
+and reboot.
+
+**Hint:** it is advisable to add and test only one option at a time to help isolating the cause when problems show up.
+
 = Configuration =
 All TLP settings are stored in the config file **/etc/default/tlp** – see [[TLP Configuration]].
 
@@ -145,7 +183,6 @@ TLP settings are effective after the next reboot. To apply them immediately use:
 {{{
 sudo tlp start
 }}}
-
 = Terminal Commands =
 **Arch / Debian / Gentoo / openSUSE:** all commands described in this section, that are shown with {{{sudo}}}, may be executed without {{{sudo}}} in a root shell.
 

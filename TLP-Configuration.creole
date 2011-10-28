@@ -130,7 +130,7 @@ Sets [[PCIe ASPM|http://www.lesswatts.org/projects/devices-power-management/pcie
 * performance
 * powersave
 
-**Hint:** may need kernel boot parameter {{{pcie_aspm=force}}} to work on kernel 3.0 and above.
+**Hint:** may need kernel boot parameter {{{pcie_aspm=force}}} to work on kernel 3.0 and above (see [[TLP]], section "Kernel Boot Options").
 
 == Graphics Cards ==
 === Radeon ===
