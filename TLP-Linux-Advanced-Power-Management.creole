@@ -147,18 +147,10 @@ Starting with kernel 2.6.39/3.0 some advanced power saving techniques have been 
 
 Enables RC6 power saving for Intel graphics chips. Significant savings potential on Sandy Bridge hardware. May lead to graphics freezes.
 
-**i915.i915_enable_fbc=1**
-
-Enables frame buffer compression. May result in incomplete display redraws when using a composite window manager   (Compiz, KWin).
-
 == General (Kernel 2.6.39 and above) ==
 **pcie_aspm=force**
 
 Enables PCIe Active State Power Management (see according section in [[TLP Configuration]]). May cause system freezes.
- 
-**acpi=noirq**
-
-Disables PCI IRQ routing by the kernel ACPI subsystem (BIOS defaults are used instead). May cause system freezes.
 
 == Boot Manager Configuration ==
 Current distributions use the GRUB2 boot manager. Add the desired boot options in **/etc/default/grub** (example)
@@ -167,7 +159,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet splash i915.i915_enable_rc6=1"
 }}}
 Separate multiple options with blanks.
 
-Activate the changes with
+Activate any changes with
 {{{
 sudo update-grub
 }}}
