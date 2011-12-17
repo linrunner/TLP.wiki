@@ -50,6 +50,19 @@ make install
 chkconfig --add tlp # or the distro specific command to enable a service
 }}}
 
+== System Performance ==
+=== Kernel 3.0: system excessively slow on battery ===
+ThinkPad T420 users reported this issue. Workaround:
+{{{
+SATA_LINKPWR_ON_BAT=medium_power 
+}}}
+
+== Suspend/Hibernate ==
+=== Kernel 3.0: impossible to suspend on battery ===
+ThinkPad T400 users reported this issue. It is caused by powering off the optical drive on battery. Disable the setting with:
+{{{
+BAY_POWEROFF_ON_BAT=0
+}}}
 
 == Disk Drives ==
 
@@ -73,6 +86,14 @@ DISK_SPINDOWN_TIMEOUT_ON_BAT="0 12"
 }}}
 See [[TLP Configuration]], section "Spin Down".
 
+== Radio Devices (Wifi, Bluetooth, WWAN)
+=== Debian Squeeze: Why aren't the devices specified in DEVICES_TO_DISABLE_ON_STARTUP disabled on system startup?
+
+Debian Squeeze (but not Wheezy) has the peculiarity to re-enable all radio devices when showing the login dialog (GDM). Depending on system startup speed this supersedes TLP's settings. As a workaround add the following line in **/etc/rc.local**:
+{{{
+{ sleep 30; bluetooth off; wifi off; wwan off; } &
+}}}
+Remove the commands for the radios you do not wish to disable and adapt the delay in seconds given in the sleep command. 
 
 == Graphics ==
 
