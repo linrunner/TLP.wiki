@@ -97,7 +97,7 @@ apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool 
 == Gentoo ==
 Installation of [[TLP for Gentoo|http://de.gentoo-wiki.com/wiki/TLP]] is described in the [[Gentoo Wiki|http://de.gentoo-wiki.com/wiki/TLP]].
 
-== openSUSE 11.3 – 11.4 ===
+== openSUSE 11.3 – 12.1 ===
 The following steps install TLP on openSUSE (in a root shell).
 
 Add package repositories:
@@ -118,6 +118,15 @@ zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSU
 In case the contrib repo is not yet active:
 {{{
 zypper ar -f http://download.opensuse.org/repositories/openSUSE:/11.4:/Contrib/standard/openSUSE:11.4:Contrib.repo 
+}}}
+
+**openSUSE 12.1**
+{{{
+zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSUSE_12.1/home:cdersch:TLP.repo
+}}}
+In case the contrib repo is not yet active:
+{{{
+zypper ar -f http://download.opensuse.org/repositories/openSUSE:/Factory:/Contrib/openSUSE_12.1/openSUSE:Factory:Contrib.repo
 }}}
 
 Update repository data:
