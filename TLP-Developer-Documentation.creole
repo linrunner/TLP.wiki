@@ -20,7 +20,7 @@ tar --exclude=debian --exclude=.git -cvz -f tlp-VERSION.tar.gz tlp-VERSION/
 
 = Components =
 
-TLP consists - aside from manpages and docs - solely of POSIX compatible shell scripts (i.e. without bash extensions).
+TLP consists - aside from manpages and docs - solely of POSIX compatible shell scripts (i.e. without bash extensions) and one  perl script.
 
 |=File |=Target directory or file |=Purpose |
 | 49bay | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the drive slot/Ultrabay optical drive. It is called by pm-utils before suspend and upon resume. |
@@ -36,6 +36,7 @@ TLP consists - aside from manpages and docs - solely of POSIX compatible shell s
 | tlp-rf-func | /usr/lib/tlp-pm/ | Function library for the radio devices |
 | tlp-run-on | /usr/bin/run-on-bat,\\run-on-ac | Start commands conditionally depending on the power source (2 hardlinks to the same file) |
 | tlp-stat | /usr/bin/ | Status report with all effective settings |
+| tlp-usblist | /usr/bin/ | Report usb settings; called by tlp-stat |
 | tlp.upstart | n/a | Upstart script (currently not used) |
 | zztlp | /usr/lib/pm-utils/power.d/ | Script to apply TLP's settings:\\– is called by pm-utils upon every change of the power source (via pm-powersave)\\– calls tlp |
 | man/bluetooth.1,\\run-on-ac.1,\\run-on-bat.1,\\tlp.8,\\tlp-stat.8,\\wifi.1,\\wwan.1 | depends_upon_distribution | Manpages – installation and target directory are distribution specific and therefore not included in the Makefile.
@@ -154,4 +155,5 @@ See [[TLP|TLP Linux Advanced Power Management]], section "Trace Mode".
 * [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Documentation in German
 
 = Changelog for this Documentation =
+* 19.12.2011 – Changes for 0.3.5
 * 03.10.2011 – Initial English version

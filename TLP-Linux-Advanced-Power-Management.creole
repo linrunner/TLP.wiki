@@ -289,14 +289,11 @@ Upon reboot, thresholds are reset to the configured settings.
 
 **Hint:** the recalibration process resets the capacity information in the battery pack. It cannot repair defective battery cells.
 
-With the power supply attached, set the thresholds to factory defaults
 {{{
-sudo tlp fullcharge [ BAT0 | BAT1 ]
+sudo tlp recalibrate [ BAT0 | BAT1 ]
 }}}
-and discharge the battery completely with
-{{{
-sudo tlp discharge [ BAT0 | BAT1 ]
-}}}
+This command combines the functions fullcharge and discharge. First the thresholds are set to factory defaults 96 / 100 %, then 
+the battery is discharged completely.
 
 === Disk ID ===
 {{{
