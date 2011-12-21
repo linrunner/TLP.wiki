@@ -173,9 +173,14 @@ Or use
 {{{
 sudo tlp setcharge
 }}}
-See [[TLP|TLP Linux Advanced Power Management]], section "Change Battery Charge Thresholds (temporarily)".
+See [[TLP|TLP Linux Advanced Power Management]], section "Change Battery Charge Thresholds".
 
-=== My battery does not charge after recalibration with tlp discharge, shows X% remaining capacity constantly ===
+=== I disabled the charge thresholds, but they remain effective ===
+If you just remove the charge thresholds from the configuration, they remain active because they are stored in the battery controller. There are two ways to return to factory settings 96 / 100%:
+* Briefly remove the battery 
+* [[tlp fullcharge|TLP Linux Advanced Power Management]], section "Set Battery Charge Thresholds to Factory Settings".
+
+=== My battery does not charge anymore after recalibration, shows X% remaining capacity constantly ===
 Most probable cause: battery is defect (and was it even before the recalibration attempt).
 
 

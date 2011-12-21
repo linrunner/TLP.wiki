@@ -251,21 +251,6 @@ sudo tlp bayoff
 * Re-power the drive by releasing and reinserting the drive slot/Ultrabay eject lever; on newer models push the media eject button 
 * Devices other than optical drives – in particular hard disk drives – are //not affected// by this command
 
-=== Discharge Battery on AC Power ===
-//ThinkPads only//
-
-This is used to recalibrate the battery.
-{{{
-sudo tlp discharge [ BAT0 | BAT1 ]
-}}}
-{{{BAT0}}} selects the main battery, {{{BAT1}}} the auxiliary/Ultrabay battery for discharge. The command continously shows remaining capacity and estimated discharge time. Discharging may be stopped at any time with Ctrl+C.
-
-**Hints:**
-* The command terminates automatically when the battery is discharged completely
-* The command needs the ac power supply plugged in
-* Normal use of the ThinkPad is possible during the discharge process 
-* When encountering problems, see [[TLP FAQ]]
-
 === Change Battery Charge Thresholds (temporarily) ===
 //ThinkPads only//
 {{{
@@ -283,6 +268,20 @@ sudo tlp fullcharge [ BAT0 | BAT1 ]
 Sets the thresholds to 96 / 100% (charge the battery to full capacity).
 
 Upon reboot, thresholds are reset to the configured settings.
+
+=== Discharge Battery on AC Power ===
+//ThinkPads only//
+
+{{{
+sudo tlp discharge [ BAT0 | BAT1 ]
+}}}
+{{{BAT0}}} selects the main battery, {{{BAT1}}} the auxiliary/Ultrabay battery for discharge. The command continously shows remaining capacity and estimated discharge time. Discharging may be stopped at any time with Ctrl+C.
+
+**Hints:**
+* The command terminates automatically when the battery is discharged completely
+* The command needs the ac power supply plugged in
+* Normal use of the ThinkPad is possible during the discharge process 
+* When encountering problems, see [[TLP FAQ]]
 
 === Recalibrate Battery ===
 //ThinkPads only//
