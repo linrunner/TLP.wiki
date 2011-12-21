@@ -7,6 +7,9 @@ TLP's source code is available on [[Github.com|https://github.com/linrunner/TLP]
 {{{
 git clone git://github.com/linrunner/TLP.git TLP
 }}}
+Branches:
+* **master** – TLP releases are published here
+* **devel** – for development purposes only
 
 Tarballs are available via the [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages?field.name_filter=&field.status_filter=published&field.series_filter=lucid]]. Please download **tlp_VERSION.orig.tar.gz** (version for Ubuntu Lucid).
 
