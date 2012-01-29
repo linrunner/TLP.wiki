@@ -70,10 +70,16 @@ Add a line for the package repository [[TLP-PPA|https://launchpad.net/~linrunner
 {{{
 deb http://ppa.launchpad.net/linrunner/tlp/ubuntu lucid main
 }}}
+
 Add the public key for the PPA:
 {{{
-apt-key adv --keyserver gpg-keyserver.de --recv-keys 02D65EFF
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 02D65EFF
 }}}
+If the above command fails, try with a different keyserver:
+{{{
+apt-key adv --keyserver pool.sks-keyservers.net --recv-keys 02D65EFF
+}}}
+ 
 Update package data:
 {{{
 apt-get update
