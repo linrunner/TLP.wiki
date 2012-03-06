@@ -3,17 +3,25 @@ This document addresses programmers and packagers and is intended to support pac
 If you just want to //install and use// TLP, please continue reading [[here|TLP Linux Advanced Power Management]].
 
 = Get the Source Code =
-TLP's source code is available on [[Github.com|https://github.com/linrunner/TLP]]; obtain the current version with:
-{{{
-git clone git://github.com/linrunner/TLP.git TLP
-}}}
-Branches:
+TLP's source code is available on [[Github.com|https://github.com/linrunner/TLP]]. The repository holds the following branches:
 * **master** – TLP releases are published here
 * **devel** – for development purposes only
 
-Tarballs are available via the [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages?field.name_filter=&field.status_filter=published&field.series_filter=lucid]]. Please download **tlp_VERSION.orig.tar.gz** (version for Ubuntu Lucid).
+Obtain the current release version with:
+{{{
+git clone git://github.com/linrunner/TLP.git TLP
+cd TLP
+}}}
 
-Current changelog is [[here|https://github.com/linrunner/TLP/blob/master/debian/changelog]].
+Or checkout the current developer version:
+{{{
+git branch --track devel origin/devel
+git checkout devel
+}}}
+
+Tarballs of the release version are available via the [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages?field.name_filter=&field.status_filter=published&field.series_filter=lucid]]. Please download **tlp_VERSION.orig.tar.gz** (version for Ubuntu Lucid).
+
+Current changelog for the development version is [[here|https://github.com/linrunner/TLP/blob/devel/debian/changelog]].
 
 When generating a tarball from the git sources, please use a directory path **tlp-VERSION/** instead of **TLP/** (from git) and take care to exclude **debian/** and **.git/** subdirs:
 {{{
@@ -22,31 +30,41 @@ tar --exclude=debian --exclude=.git -cvz -f tlp-VERSION.tar.gz tlp-VERSION/
 }}}
 
 = Components =
-
 TLP consists - aside from manpages and docs - solely of POSIX compatible shell scripts (i.e. without bash extensions) and one  perl script.
 
-|=File |=Target directory or file |=Purpose |
-| 49bay | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the drive slot/Ultrabay optical drive. It is called by pm-utils before suspend and upon resume. |
-| 49wwan | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the builtin wwan (UMTS) adapter. It is called by pm-utils before suspend and upon resume. |
-| default | /etc/default/ | TLP settings file |
-| tlp | /usr/sbin/ | TLP main program |
-| tlp.desktop | /etc/xdg/autostart/ | Autostart on graphical user login (currently without function) |
-| tlp-functions | /usr/lib/tlp-pm/ | TLP main function library |
-| tlp-ifup | /etc/networking/if-up.d/ | Script to re-enable wifi power save and re-enable usb autosuspend:\\– should be called every time a wifi or wwan (UMTS) interface comes up\\– Target dir and the script itself may need distribution specific changes |
-| tlp.init | /etc/init.d/tlp | SysV init script: switches off radio devices and sets the battery thresholds. |
-| tlp-nop | /usr/lib/tlp-pm/ | Dummy script – delivers rc=0. |
-| tlp-rf | /usr/bin/bluetooth,\\wifi,\\wwan | Script to turn radio devices on and off (3 hardlinks to the same file) |
-| tlp-rf-func | /usr/lib/tlp-pm/ | Function library for the radio devices |
-| tlp-run-on | /usr/bin/run-on-bat,\\run-on-ac | Start commands conditionally depending on the power source (2 hardlinks to the same file) |
-| tlp-stat | /usr/bin/ | Status report with all effective settings |
-| tlp-usblist | /usr/bin/ | Report usb settings; called by tlp-stat |
-| tlp.upstart | n/a | Upstart script (currently not used) |
-| zztlp | /usr/lib/pm-utils/power.d/ | Script to apply TLP's settings:\\– is called by pm-utils upon every change of the power source (via pm-powersave)\\– calls tlp |
-| man/bluetooth.1,\\run-on-ac.1,\\run-on-bat.1,\\tlp.8,\\tlp-stat.8,\\wifi.1,\\wwan.1 | depends_upon_distribution | Manpages – installation and target directory are distribution specific and therefore not included in the Makefile.
-| Makefile | n/a | Installation of scripts and config file to their respective target dirs |
-| README | depends_upon_distribution | README file for TLP – the target directory is distribution specific and therefore it is not installed by the  Makefile. |
-| COPYING | depends_upon_distribution | Copyright information:\\– the target directory is distribution specific and therefore it is not installed by the Makefile\\– Installation of this file (or inclusion in a distribution specific template) is mandatory |
-| LICENSE | depends_upon_distribution | GPL v2 license text |
+Beginning with version 0.3.6, TLP is installed as two packages:
+* **tlp** – Main TLP functionality
+* **tlp-rdw** – Radio device wizard: switches radios upon network connect/disconnect and dock/undock events (depends on Network Manager)
+
+= Files =
+|=File |=Package |=Target directory or file |=Purpose |
+| 49bay | tlp | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the drive slot/Ultrabay optical drive. It is called by pm-utils before suspend and upon resume. |
+| 49wwan | tlp | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the builtin wwan (UMTS) adapter. It is called by pm-utils before suspend and upon resume. |
+| default | tlp, tlp-rdw | /etc/default/tlp | TLP settings file for both tlp and tlp-rdw |
+| tlp | tlp | /usr/sbin/ | TLP main program |
+| tlp.desktop | tlp | /etc/xdg/autostart/ | Autostart on graphical user login (currently without function) |
+| tlp-functions | tlp | /usr/lib/tlp-pm/ | TLP main function library |
+| tlp-ifup |  |  | removed with 0.3.6 |
+| tlp.init | tlp | /etc/init.d/tlp | SysV init script: switches off radio devices and sets the battery thresholds. |
+| tlp-nop | tlp | /usr/lib/tlp-pm/ | Dummy script – delivers rc=0. |
+| tlp-rf | tlp | /usr/bin/bluetooth,\\wifi,\\wwan | Script to turn radio devices on and off (3 hardlinks to the same file) |
+| tlp-rf-func | tlp | /usr/lib/tlp-pm/ | Function library for the radio devices |
+| tlp.rules | tlp | /lib/udev/rules.d/40-tlp.rules | Added usb devices: call tlp-usb-udev |
+| tlp-run-on | tlp | /usr/bin/run-on-bat,\\run-on-ac | Start commands conditionally depending on the power source (2 hardlinks to the same file) | |
+| tlp-stat | tlp | /usr/bin/ | Status report with all effective settings |
+| tlp-usb-udev | tlp | /lib/udev/ | Handle added usb devices: enable usb autosuspend |
+| tlp-usblist | tlp | /usr/bin/ | Report usb settings; called by tlp-stat |
+| tlp.upstart | tlp | n/a | Upstart script (currently not used) |
+| zztlp | tlp | /usr/lib/pm-utils/power.d/ | Script to apply TLP's settings:\\– is called by pm-utils upon every change of the power source (via pm-powersave)\\– calls tlp |
+| man/bluetooth.1,\\run-on-ac.1,\\run-on-bat.1,\\tlp.8,\\tlp-stat.8,\\wifi.1,\\wwan.1 | tlp | depends_upon_distribution | Manpages – installation and target directory are distribution specific and therefore not included in the Makefile.
+| tlp-rdw.rules | tlp-rdw | /lib/udev/rules.d/40-tlp-rdw.rules | Dock/undock events: call tlp-rdw-udev |
+| tlp-rdw-udev | tlp-rdw | /lib/udev/ | Handle dock/undock events |
+| tlp-rdw-nm | tlp-rdw | /etc/NetworkManager/dispatcher.d/ | Network manager hook for ifup/ifdown events |
+| 48tlp-rdw-lock | tlp-rdw | /usr/lib/pm-utils/sleep.d/ | Lock rdw events during suspend/resume |
+| Makefile | n/a | n/a | Installation of scripts and config file to their respective target dirs:\\– target install-tlp installs files for package tlp\\– target install-rdw installs files for package tlp-rdw |
+| README | tlp | depends_upon_distribution | README file for TLP – the target directory is distribution specific and therefore it is not installed by the  Makefile. |
+| COPYING | n/a | depends_upon_distribution | Copyright information:\\– the target directory is distribution specific and therefore it is not installed by the Makefile\\– Installation of this file (or inclusion in a distribution specific template) is mandatory |
+| LICENSE | n/a | depends_upon_distribution | GPL v2 license text |
 **Table 1:** Contents of the source archive
 
 |=File |=Purpose |
@@ -59,62 +77,96 @@ TLP consists - aside from manpages and docs - solely of POSIX compatible shell s
 = Dependencies =
 TLP depends on the tools descibed below. They should be implemented as package dependencies.
 
-== pm-utils ==
+== Package tlp ==
+=== pm-utils ===
 //mandatory//
 
 Provides the framework to call TLP upon every change of the power source.
 
 **Important:** pm-utils provides it's own power save scripts in **/usr/lib/pm-utils/power.d/** that implement similar functions as TLP. It is therefore necessary to disable pm-utils's scripts – see the section "Installation Scripts" below.
 
-== on_ac_power ==
+=== on_ac_power ===
 //mandatory//
 
 on_ac_power is a script that checks if ac power is connected. The containing package varies with the distribution: Debian and derivatives provide it with the package powermgmt-base, in Arch Linux it's a part of pm-utils.
 
-== hdparm ==
+=== hdparm ===
 //mandatory//
 
 Needed for hard disk advanced power management and to show information in tlp-stat.
 
-== wireless-tools ==
+=== wireless-tools ===
 //mandatory//
 
 Needed for wifi power save (iwconfig) and for switching radio devices on and off (rfkill). **Hint:** some distributions provide rfkill via a separate package.
 
-== dmidecode ==
+=== dmidecode ===
 //mandatory//
 
 Used to show system and bios information in tlp-stat.
 
-== ethtool ==
+=== ethtool ===
 //optional//
 
 Used to disable wake on lan.
 
-== smartmontools ==
+=== lsb-release ===
+//optional//
+
+Used to show distribution/release in tlp-stat.
+
+=== smartmontools ===
 //optional//
 
 Used to show hard disk drive SMART data in tlp-stat (smartctl).
 
-== tp-smapi ==
+=== tp-smapi ===
 //optional, ThinkPad//
 
 Needed to implement battery charge thresholds on ThinkPads. tp-smapi consists of kernel modules; the implementation of the package depends considerably on the target distribution and therein on the kernel variant. It is therefore not useful to suffice the dependecy via a direct package dependency.
 
+== Package tlp-rdw ==
+
+=== tlp ===
+//mandatory//
+
+Provides libraries tlp-functions and tlp-rf-func.
+
+=== network-manager ===
+//mandatory//
+
+Used to hook ifup/ifdown events and to determine corresponding interface type lan/wifi/wwan.
+
 = System Startup =
 The package install process must link the SysV init script **tlp.init** i.e. **/etc/init.d/tlp** to the necessary runlevels by means of the target distribution. In case the target distribution does not support SysV, you have to program a distribution specific script that implements the relevant parts from **tlp.init**.
+
+The startup script must provide the following functionality:
+* Load tp-smapi kernel module
+* Disable radios according to configuration (DEVICES_TO_DISABLE_ON_STARTUP)
+* Set battery charge thresholds
+* Start upowerd
+
+The real power saving functionality of TLP is //not// called from the startup script, but rather via the distribution's power management.  See the following section. 
+
+= Architecture Layers =
+The power management architecture is as follows:
+# upowerd (Package upower): handles acpi events and calls **pm-powersave true** (BAT) or **pm-powersave false** (AC) according to the current power source
+# pm-powersave (Package pm-utils): calls all scripts in **/usr/lib/pm-utils/power.d/** – including **zztlp** – in lexical order with argument **true** (BAT) or **false** (AC)
+# zztlp (Package tlp): calls **tlp true** (BAT) or **tlp false** (AC)
+
+In fact, there isn't a TLP daemon!
 
 = Installation Scripts =
 As already mentioned in the "pm-utils" section above, it is necessary to disable pm-utils's scripts located in **/usr/lib/pm-utils/power.d/**. To achieve this, an empty script with identical name is put in **/etc/pm/power.d/**.  For simplicity's sake this is done with symlinks to **/usr/lib/tlp-pm/tlp-nop**.
 
-**Important:** the symlinks must be removed when uninstalling the TLP package.
+**Important:** the symlinks must be removed when uninstalling the tlp package.
 
 == Post Installation Script ==
 {{{
 # Disable conflicting pm-utils hooks
-for i in 95hdparm-apm disable_wol hal-cd-polling intel-audio-powersave laptop-mode \
-         journal-commit pcie_aspm sata_alpm sched-powersave wireless \
-         xfs_buffer; do
+for i in 95hdparm-apm disable_wol hal-cd-polling intel-audio-powersave harddrive \
+         laptop-mode journal-commit pci_devices pcie_aspm readahead sata_alpm \
+         sched-powersave usb_bluetooth wireless xfs_buffer; do
     if [ -x /usr/lib/pm-utils/power.d/$i ]; then
         ln -sf /usr/lib/tlp-pm/tlp-nop /etc/pm/power.d/$i
     fi
@@ -124,9 +176,9 @@ done
 == Post Removal Script ==
 {{{
 # Remove pm-utils hook disablers
-for i in 95hdparm-apm disable_wol hal-cd-polling intel-audio-powersave laptop-mode \
-         journal-commit pcie_aspm sata_alpm sched-powersave wireless \
-         xfs_buffer; do
+for i in 95hdparm-apm disable_wol hal-cd-polling intel-audio-powersave harddrive \
+         laptop-mode journal-commit pci_devices pcie_aspm readahead sata_alpm \
+         sched-powersave usb_bluetooth wireless xfs_buffer; do
     if [ "$(readlink /etc/pm/power.d/$i)" = "/usr/lib/tlp-pm/tlp-nop" ]; then
         rm /etc/pm/power.d/$i
     fi
@@ -136,7 +188,7 @@ done
 = Testing =
 Installed packages should be tested with trace mode:
 {{{
-TLP_DEBUG="run rf pm usb sysfs path"
+TLP_DEBUG="lock nm path pm rf run sysfs udev usb"
 }}}
 See [[TLP|TLP Linux Advanced Power Management]], section "Trace Mode".
 
@@ -149,7 +201,7 @@ See [[TLP|TLP Linux Advanced Power Management]], section "Trace Mode".
 = Links =
 
 == TLP ==
-* [[TLP Changelog|https://github.com/linrunner/TLP/blob/master/debian/changelog]]
+* [[TLP Changelog|https://github.com/linrunner/TLP/blob/devel/debian/changelog]] – for the development version
 * [[TLP Source Code|https://github.com/linrunner/TLP]] – git repository at Github.com
 * [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp]] – Packages for Ubuntu and Debian
 * [[TLP Linux Advanced Power Management]] – Project home page, installation instructions and user documentation
@@ -158,5 +210,6 @@ See [[TLP|TLP Linux Advanced Power Management]], section "Trace Mode".
 * [[TLP - Linux Stromsparen|http://thinkpad-wiki.org/TLP_-_Linux_Stromsparen]] – Documentation in German
 
 = Changelog for this Documentation =
+* 06.03.2012 – Changes for 0.3.6
 * 19.12.2011 – Changes for 0.3.5
 * 03.10.2011 – Initial English version
