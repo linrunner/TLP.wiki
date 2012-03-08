@@ -42,6 +42,7 @@ Beginning with version 0.3.6, TLP is installed as two packages:
 | 49wwan | tlp | /usr/lib/pm-utils/sleep.d/ | Script to save and restore the power state of the builtin wwan (UMTS) adapter. It is called by pm-utils before suspend and upon resume. |
 | default | tlp, tlp-rdw | /etc/default/tlp | TLP settings file for both tlp and tlp-rdw |
 | tlp | tlp | /usr/sbin/ | TLP main program |
+| tlp.bash_completion | tlp | /etc/bash_completion.d/tlp | bash completion rules |
 | tlp.desktop | tlp | /etc/xdg/autostart/ | Autostart on graphical user login (currently without function) |
 | tlp-functions | tlp | /usr/lib/tlp-pm/ | TLP main function library |
 | tlp-ifup |  |  | removed with 0.3.6 |
