@@ -200,9 +200,8 @@ At the time of writing this functionality is tested with ThinkPads only.
 
 = Features excluded from TLP intentionally =
 
-* Backlight brightness: this would conflict with existing desktop functionality such as the gnome power manager
-* CPU frequency control (governor): most distributions use the ondemand governor as default. Changes do not save battery power. See kernel developer Matthew Garrett's [[blog|http://www.codon.org.uk/~mjg59/power/good_practices.html]] to learn about the background of this.
 * Fan Control: solutions for ThinkPads exist – see [[thinkfan|http://thinkfan.sourceforge.net]] or [[tpfanco|http://code.google.com/p/tpfanco/]].
+* Backlight brightness: this would conflict with existing desktop functionality such as the gnome power manager
 
 = Links =
 
