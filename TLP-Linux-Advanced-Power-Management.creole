@@ -14,12 +14,13 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 
 = Features =
 == Settings depending on the Power Source ==
-* Kernel laptop mode, dirty buffer params and file system commit timeout
+* Kernel laptop mode and dirty buffer timeouts
+* Processor frequency scaling
 * Power aware process scheduler for multi-core/hyper-threading
 * Hard disk advanced power magement level and spin down timeout (per disk)
 * SATA aggressive link power management (ALPM)
 * PCI Express active state power management (PCIe ASPM) – Kernel 2.6.35 and above
-* Runtime power management for pci/spi/i2c bus devices – Kernel 2.6.35 and above
+* Runtime power management for PCI(e) bus devices – Kernel 2.6.35 and above
 * Radeon KMS power management – Kernel 2.6.35 and above, not fglrx
 * Wifi power saving mode –  depending on kernel/driver
 * Power off optical drive in drive bay (on battery)
@@ -28,7 +29,9 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 * I/O scheduler (per disk)
 * USB autosuspend with blacklist
 * Audio power saving mode – hda_intel, ac97
-* Disable integrated Wifi, bluetooth or WWAN devices upon system startup and shutdown
+* Disable integrated wifi, bluetooth or wwan devices upon system startup and shutdown
+* Restore radio device state on system startup (from previous shutdown).
+* Radio device wizard: switch radios upon network connect/disconnect and dock/undock
 * Disable Wake On LAN
 * WWAN state is restored after suspend/hibernate
 * Untervolting of Intel processors – requires kernel with PHC-Patch
@@ -40,7 +43,7 @@ TLP packages are available for Arch, Debian, Gentoo, openSUSE and Ubuntu. You're
 * Please remove user specific power save settings and scripts (for example in **/etc/rc.local**), otherwise expect unpredictable results
 * Please remove **laptop-mode-tools**
 
-== Ubuntu 10.04 – 11.10 ==
+== Ubuntu 10.04 – 12.04 ==
 //as well as Linux Mint 9 – 12, but not LMDE (see Debian)//
 
 Add the [[TLP-PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] to your package sources with the commands: 
@@ -50,15 +53,15 @@ sudo apt-get update
 }}}
 
 Install the following packages:
-* **tlp** //(PPA)// 
+* **tlp** //(PPA)// – Power saving
+* **tlp-rdw** //(PPA)// – optional, Radio Device Wizard
 * **tp-smapi-dkms** //(universe)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}
 * **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
 * **ethtool** //(main)// – optional, needed to disable wake on lan
-* **powertop** //(main)// – optional, displays power consumption
 
 The above packages may be installed via package management tools (Ubuntu Software Center, Synaptic, ...) or terminal command:
 {{{
-sudo apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
+sudo apt-get install --no-install-recommends tlp tlp-rdw tp-smapi-dkms smartmontools ethtool
 }}}
 
 == Debian 6.0 and higher ==
@@ -86,15 +89,15 @@ apt-get update
 }}}
 
 Install the following packages:
-* **tlp** //(PPA)//
+* **tlp** //(PPA)// – Power saving
+* **tlp-rdw** //(PPA)// – optional, Radio Device Wizard
 * **tp-smapi-dkms** //(main)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}
 * **smartmontools** //(main)// – optional, needed by {{{tlp-stat}}} to display disk drive S.M.A.R.T. data 
 * **ethtool** //(main)// – optional, needed to disable wake on lan
-* **powertop** //(main)// – optional, displays power consumption
 
 The above packages may be installed via package management tools or terminal command:
 {{{
-apt-get install --no-install-recommends tlp tp-smapi-dkms smartmontools ethtool powertop
+apt-get install --no-install-recommends tlp tlp-rdw tp-smapi-dkms smartmontools ethtool
 }}}
 
 == Arch Linux ==
@@ -145,11 +148,10 @@ Install the following packages:
 * **tp_smapi-kmp-desktop** //(contrib repo)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}; Package name must be adapted to your kernel variant, use {{{uname -r}}}
 * **smartmontools** //(openSUSE repo)// – optional, needed by  {{{tlp-stat}}} to display disk drive S.M.A.R.T. data
 * **ethtool** //(openSUSE repo)// – optional, needed to disable wake on lan
-* **powertop** //(openSUSE repo)// – optional, displays power consumption
 
 Install the above packages with the following command (in a root shell):
 {{{
-zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool powertop
+zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool
 }}}
 
 = Kernel Boot Options =
@@ -162,10 +164,18 @@ Starting with kernel 2.6.39/3.0 some advanced power saving techniques have been 
 
 Enables RC6 power saving for Intel graphics chips. Significant savings potential on Sandy Bridge hardware. May lead to graphics freezes.
 
-== General (Kernel 2.6.39 and above) ==
+**Hint:** for Ubuntu 12.04 this option is no longer neccessary.
+
+== General (Kernel 2.6.39 only) ==
 **pcie_aspm=force**
 
 Enables PCIe Active State Power Management (see according section in [[TLP Configuration]]). May cause system freezes.
+
+**Hint:** for Kernel 3.0 (Ubuntu 11.10) and Kernel 3.2 (Ubuntu 12.04) this option is no longer neccessary. This is true despite tlp-stat showing the following output:
+{{{
+ +++ PCIe Active State Power Management
+ /sys/module/pcie_aspm/parameters/policy = default (disabled by kernel)
+}}}
 
 == Boot Manager Configuration ==
 Current distributions use the GRUB2 boot manager. Add the desired boot options in **/etc/default/grub** (example)
@@ -190,6 +200,7 @@ TLP settings are effective after the next reboot. To apply them immediately use:
 {{{
 sudo tlp start
 }}}
+
 = Terminal Commands =
 **Arch / Debian / Gentoo / openSUSE:** all commands described in this section, that are shown with {{{sudo}}}, may be executed without {{{sudo}}} in a root shell.
 
@@ -212,9 +223,19 @@ rfkill list
 }}}
 
 == tlp-stat ==
-Status report with all active settings:
+Status report with configuration and all active settings:
 {{{
 sudo tlp-stat
+}}}
+
+Show battery information only:
+{{{
+tlp-stat -b
+}}}
+
+Show configuration only:
+{{{
+tlp-stat -b
 }}}
 
 == tlp ==
@@ -329,9 +350,8 @@ man command
 TLP is licensed under the [[GPL version 2|http://www.gnu.org/licenses/gpl-2.0.txt]]. To obtain the sources, please take a look at the [[TLP Developer Documentation]].
 
 = Support =
-When asking for support, always provide the following outputs (on battery):
+When asking for support, always provide the following output (on battery):
 {{{
-egrep -v '^#|^\s*$' /etc/default/tlp
 sudo tlp-stat
 }}}
 
