@@ -119,6 +119,14 @@ See [[TLP Configuration]], section "Audio".
 === Why does Powertop suggest more power saving settings with TLP already running? ===
 Powertop's suggestions need some "interpretation":
 
+**Message "Runtime PM for PCI Device" **
+
+Powertop is of the opinion, that Runtime PM should be enabled for all PCI(e) devices. Unfortunately this may cause problems.
+
+As experience with an earlier version of TLP shows, some ThinkPad models cannot shutdown cleanly, but reboot instead, when this settings is enabled for all devices. Therefore TLP enables Runtime PM for a safe subset of PCI(e) devices only.
+
+Summary: please ignore this powertop message.
+
 **Message "SATA ALPM link power"**
 
 Some laptops refuse ALPM for particular SATA links. It is impossible to change from {{{max_performance}}} to {{{min_power}}}. One cause may be an open link to the docking stations drive bay (when not docked).
@@ -174,6 +182,56 @@ Or use
 sudo tlp setcharge
 }}}
 See [[TLP|TLP Linux Advanced Power Management]], section "Change Battery Charge Thresholds".
+
+=== Charge thresholds shown by tlp-stat do not correspond to the configured ones ===
+Possible causes are:
+
+**Configuration was not activated**
+
+After changes to the configuration it is necessary to reboot. Alternatively use:
+{{{
+ sudo tlp start
+}}}
+or
+{{{
+ sudo tlp setcharge
+}}}
+to activate the thresholds.
+
+**ThinkPad Edge, L (not L420/520), SL (SL410/510 and newer)**
+
+On these series the threshold values shown by {{{tlp-stat}}} do not correspond to the written values. For example the setting START_CHARGE_THRESH_BATx=75 / STOP_CHARGE_THRESH_BATx=80 shows 81 / 80. The described behavior is caused by tp-smapi, not by TLP. Nonetheless the charge thresholds work as configured.
+
+=== What exactly does the lower charge threshold START_CHARGE_THRESH_BATx do? ===
+START_CHARGE_THRESH_BATx ensures that the battery is not recharged immediately after every short discharge process. The charging process starts only when the previous discharge was below the value of START_CHARGE_THRESH_BATx.
+
+=== Can I prevent the discharging of the battery by setting the lower threshold? ===
+No. Discharging the battery can be prevented only by connecting the power supply or switching off the ThinkPad.
+
+=== Impossible to set the lower threshold (X220, T420, ...) ===
+Symptoms:
+* {{{tlp-stat}}} shows: 
+{{{
+ /sys/devices/platform/smapi/BAT0/start_charge_thresh = (not available)
+}}}
+
+* {{{tlp setcharge}}} or {{{fullcharge}}} shows the message:
+{{{
+start => Warning: cannot set threshold.
+}}}
+
+Cause: beginning with ThinkPads of the Sandy Bridge generation tp-smapi does not support the lower threshold nor forced discharging on ac power.
+
+Solution: none at the moment.
+
+=== Impossible to recalibrate (X220, T420, ...) ===
+Symptom:
+* {{{tlp discharge}}} or {{{recalibrate}}} show the message:
+{{{
+ Error: discharge function not available for this ThinkPad model.
+}}}
+
+Cause: see the section about the lower threshold above.
 
 === I disabled the charge thresholds, but they remain effective ===
 If you just remove the charge thresholds from the configuration, they remain active because they are stored in the battery controller. There are two ways to return to factory settings 96 / 100%:

@@ -171,7 +171,7 @@ Enables RC6 power saving for Intel graphics chips. Significant savings potential
 
 Enables PCIe Active State Power Management (see according section in [[TLP Configuration]]). May cause system freezes.
 
-**Hint:** for Kernel 3.0 (Ubuntu 11.10) and Kernel 3.2 (Ubuntu 12.04) this option is no longer neccessary. This is true despite tlp-stat showing the following output:
+**Hint:** for Kernel 3.0 (Ubuntu 11.10) and Kernel 3.2 (Ubuntu 12.04) this option is no longer neccessary. This is true despite {{{tlp-stat}}} showing the following output:
 {{{
  +++ PCIe Active State Power Management
  /sys/module/pcie_aspm/parameters/policy = default (disabled by kernel)
