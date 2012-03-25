@@ -7,7 +7,7 @@ gksudo gedit /etc/default/tlp
 
 **Hint:** when installing updates of TLP, the package manager asks for confirmation before overwriting a changed config file with an updated version.
 
-= Parameters =
+= Parameters for Power Saving =
 General hints:
 * Parameters ending on _AC are effective with the power supply connected
 * Parameters ending on _BAT are effective when running on battery
@@ -20,7 +20,7 @@ General hints:
 }}}
 set to 0 to disable TLP (Reboot needed).
 
-== Kernel and File System ==
+== File System ==
 {{{
  DISK_IDLE_SECS_ON_AC=0
  DISK_IDLE_SECS_ON_BAT=2
@@ -31,11 +31,36 @@ Values > 0 activate [[kernel laptop mode|http://www.mjmwired.net/kernel/Document
   MAX_LOST_WORK_SECS_ON_BAT=60
 }}}
 Timeout (in seconds) for writing unsaved data in file systems buffers to disk.
+
+== Processor and Frequency Scaling ==
+{{{
+ CPU_SCALING_GOVERNOR_ON_AC=ondemand
+ CPU_SCALING_GOVERNOR_ON_BAT=ondemand
+}}}
+
+Selects the cpu scaling governor for automatic frequency scaling. Possible values are ondemand (default), powersave, performance and conservative.
+
+**Important:**
+* The default setting ondemand is sufficient for **almost all** workloads, you should know exactly what you're doing if you change this!
+* You **must** disable your distribution's governor settings or conflicts will occur. See the [[TLP FAQ]], Section "Processor Frequency Scaling".
+
+{{{
+ CPU_SCALING_MIN_FREQ_ON_AC=0
+ CPU_SCALING_MAX_FREQ_ON_AC=0
+ CPU_SCALING_MIN_FREQ_ON_BAT=0
+ CPU_SCALING_MAX_FREQ_ON_BAT=0
+}}}
+
+Set the min/max frequency available for the scaling governor. Possible values depend on your CPU. For available frequencies consult the output of tlp-stat, Section "+++ Processor". A value of 0 means to use processor defaults. 
+
+**Important:** lowering the max frequency on battery power does not conserve power. The best results are achieved by the ondemand governor without frequency limits.
+
 {{{
   SCHED_POWERSAVE_ON_AC=0
   SCHED_POWERSAVE_ON_BAT=1
 }}}
 Minimize number of used cpu cores/hyper-threads under light load conditions (1 = enabled, 0 = disabled). Depends on processor model.
+== Kernel ===
 {{{
   NMI_WATCHDOG=0
 }}}
@@ -128,8 +153,6 @@ Sets [[PCIe ASPM|http://www.lesswatts.org/projects/devices-power-management/pcie
 * performance
 * powersave
 
-**Hint:** may need kernel boot parameter {{{pcie_aspm=force}}} to work on kernel 3.0 and above (see [[TLP]], section "Kernel Boot Options").
-
 == Graphics Cards ==
 === Radeon ===
 {{{
@@ -196,9 +219,9 @@ Device file for the optical drive (default: **/dev/sr0**).
 == Run-Time Power Management ==
 {{{
   RUNTIME_PM_ON_AC=on
-  RUNTIME_PM_ON_BAT=on
+  RUNTIME_PM_ON_BAT=auto
 }}}
-Controls [[run-time power management|http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt]] for PCI/SPI/I2C bus devices. Available with kernel 2.6.35 and above. Possible values:
+Controls [[run-time power management|http://www.mjmwired.net/kernel/Documentation/power/runtime_pm.txt]] for PCI(e) bus devices. Available with kernel 2.6.35 and above. Possible values:
 * auto – enabled (power down idle devices)
 * on – disabled (devices powered on permanently)
 
@@ -215,6 +238,15 @@ Set [[auto suspend mode|http://www.lesswatts.org/projects/devices-power-manageme
 Exclude USB devices from auto suspend mode. Useful for devices having trouble waking up from auto suspend. Use {{{lsusb}}} to determine ID's. Multiple ID's are separated with blanks.
 
 == System Start and Shutdown ==
+{{{
+ RESTORE_DEVICE_STATE_ON_STARTUP=0
+}}}
+Restores radio device state (//builtin// bluetooth, wifi, wwan) from previous shutdown on system startup:
+* 0 – disable
+* 1 – enable
+
+**Hint:** the parameters DEVICES_TO_DISABLE_ON_STARTUP/SHUTDOWN below are ignored when this is enabled.
+
 {{{
   DEVICES_TO_DISABLE_ON_STARTUP="bluetooth wifi wwan"
 }}}
@@ -251,7 +283,57 @@ The [[default configuration file|https://github.com/linrunner/TLP/blob/master/de
 
 For further questions concerning battery thresholds consult the [[TLP FAQ]].
 
-== Trace Mode ==
+= Parameters for the Radio Device Wizard =
+
+The radio device wizard provides the capability to enable or disable //builtin// radio devices triggered by certain events. In Ubuntu and Debian it is implemented in the (optional) package **tlp-rdw**.
+
+**Hint:** the radio device wizard needs network manager as a prerequisite.
+
+== Disable on Network Connect ==
+
+{{{
+ DEVICES_TO_DISABLE_ON_LAN_CONNECT="wifi wwan"
+ DEVICES_TO_DISABLE_ON_WIFI_CONNECT="wwan"
+ DEVICES_TO_DISABLE_ON_WWAN_CONNECT="wifi"
+}}}
+
+Upon a lan, wifi or wwan connect the stated radio devices are disabled:
+
+* bluetooth
+* wifi – Wireless LAN
+* wwan – Wireless Wide Area Network (UMTS)
+
+Multiple devices are separated with blanks.
+
+== Disable on Network Disconnect ==
+
+{{{
+ DEVICES_TO_ENABLE_ON_LAN_DISCONNECT="wifi wwan"
+ DEVICES_TO_ENABLE_ON_WIFI_DISCONNECT=""
+ DEVICES_TO_ENABLE_ON_WWAN_DISCONNECT=""
+}}}
+
+Upon a lan, wifi or wwan disconnect the stated radio devices are enabled.
+
+== Enable/Disable on Dock ==
+
+{{{
+ DEVICES_TO_ENABLE_ON_DOCK=""
+ DEVICES_TO_DISABLE_ON_DOCK=""
+}}}
+
+After docking the stated radio devices are enabled/disabled.
+
+== Enable/Disable on Undock ==
+
+{{{
+ DEVICES_TO_ENABLE_ON_UNDOCK="wifi"
+ DEVICES_TO_DISABLE_ON_UNDOCK=""
+}}}
+
+After undocking the stated radio devices are enabled/disabled.
+
+= Trace Mode =
 For support purposes TLP provides a trace mode. To enable it add the following line to the configuration file:
 {{{
   TLP_DEBUG="run rf pm usb sysfs"
