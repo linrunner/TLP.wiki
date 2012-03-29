@@ -1,18 +1,18 @@
 This document answers frequently asked questions about [[TLP|TLP Linux Advanced Power Management]].
 
 
-== Installation and Configuration ==
+= Installation and Configuration =
 
-=== Does TLP run on my Laptop (not a ThinkPad)? ===
+== Does TLP run on my Laptop (not a ThinkPad)? ==
 TLP runs on every laptop brand. Setting the battery charge thresholds is available for IBM/Lenovo ThinkPads only.
 
-=== How can I change TLP's Settings? ===
+== How can I change TLP's Settings? ==
 See [[TLP Configuration]].
 
-=== Does TLP work on Kubuntu, Xubuntu and the like? ===
+== Does TLP work on Kubuntu, Xubuntu and the like? ==
 Yes, all features of TLP are independent of the desktop environment.
 
-=== Why do my TLP Settings not apply correctly in Kubuntu (KDE)? ===
+== Why do my TLP Settings not apply correctly in Kubuntu (KDE)? ==
 **Symptom:** on battery the ac settings are effective and vice versa.
 
 **Cause:** power profile settings have been changed in //"System Settings → Power Management → Edit Profile"//. 
@@ -23,21 +23,21 @@ Yes, all features of TLP are independent of the desktop environment.
 
 Apply accordingly to user generated profiles.
 
-=== Does TLP work with older versions of Ubuntu? ===
-Possibly. There is not support however.
+== Does TLP work with versions of Ubuntu not listed in the installation instructions? ==
+Possibly. There is no support however.
 
-=== Does TLP work with Linux Mint? ===
+== Does TLP work with Linux Mint? ==
 Yes. **Please note:** TLP is not tested with Linux Mint by the author.
 
 For Linux Mint Debian Edition (LMDE) see Debian (question below).
 
-=== Does TLP work with Debian? ===
+== Does TLP work with Debian? ==
 Yes, with Debian 6.0 "Squeeze" and above.
 
-=== May I use the openSUSE RPM with Fedora? ===
+== May I use the openSUSE RPM with Fedora? ==
 No. The package installation aborts with an error condition.
 
-=== Does TLP work with other Linux distros? ===
+== Does TLP work with other Linux distros? ==
 Possibly. There is no support however.
 
 You can try to install the source tarball from the [[TLP PPA|https://launchpad.net/~linrunner/+archive/tlp/+packages]] (**tlp_VERSION.tar.gz**):
@@ -50,23 +50,65 @@ make install
 chkconfig --add tlp # or the distro specific command to enable a service
 }}}
 
-== System Performance ==
-=== Kernel 3.0: system excessively slow on battery ===
+= System Performance =
+== Kernel 3.0: system excessively slow on battery ==
 ThinkPad T420 users reported this issue. Workaround:
 {{{
 SATA_LINKPWR_ON_BAT=medium_power 
 }}}
 
-== Suspend/Hibernate ==
-=== Kernel 3.0: impossible to suspend on battery ===
+= Processor Frequency Scaling =
+== Settings are not or incompletely applied ==
+When tlp-stat, Section "Processor", shows values that do not reflect configuration, there are several possible causes:
+
+=== Conflict with your distro's settings ===
+**Solution:** disable them as follows:
+
+==== Ubuntu ====
+{{{
+ sudo update-rc.d -f ondemand remove
+}}}
+
+Revert change with:
+{{{
+ sudo update-rc.d ondemand defaults
+}}}
+
+==== Debian ====
+{{{
+ update-rc.d -f cpufrequtils remove     # as root
+}}}
+
+Revert change with:
+{{{
+ update-rc.d cpufrequtils defaults      # as root
+}}}
+
+==== openSUSE ====
+No change necessary.
+
+=== Invalid frequency settings ===
+
+**Solution:** tlp-stat shows the correct values for your cpu. Example:
+{{{
+ /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies =  2400000 1600000  800000 [kHz]
+}}}
+
+== Why does the ondemand governor preserve more power than powersave? ==
+
+This is explained in kernel developer [[Matthew Garrett's blog|http://www.codon.org.uk/~mjg59/power/good_practices.html]]. 
+
+
+= Suspend/Hibernate =
+== Kernel 3.0: impossible to suspend on battery ==
 ThinkPad T400 users reported this issue. It is caused by powering off the optical drive on battery. Disable the setting with:
 {{{
 BAY_POWEROFF_ON_BAT=0
 }}}
 
-== Disk Drives ==
+= Disk Drives =
 
-=== Why is my hard disk drive parking the read-write heads so frequently (clicking noises)? ===
+== Why is my hard disk drive parking the read-write heads so frequently (clicking noises)? ==
 The APM setting for battery mode
 {{{
 DISK_APM_LEVEL_ON_BAT=128
@@ -75,10 +117,10 @@ corresponds to the Ubuntu default and should cause no problems. Unfortunately th
 
 **Solution:** try values > 128. See [[TLP Configuration]], section "Advanced Power Management".
 
-=== Why doesn't my hard disk drive spin down? ===
+== Why doesn't my hard disk drive spin down? ==
 Stopping the system disk for extended periods of time is unlikely to work, because applications and system daemons wake up the disk frequently. There is no real solution for this other than changing many applications and daemons.
 
-=== How can I stop my 2nd hard disk drive? ===
+== How can I stop my 2nd hard disk drive? ==
 To spin down after 1 minute (= **12** · 5 seconds) idle time use:
 {{{
 DISK_SPINDOWN_TIMEOUT_ON_AC="0 12"
@@ -86,8 +128,8 @@ DISK_SPINDOWN_TIMEOUT_ON_BAT="0 12"
 }}}
 See [[TLP Configuration]], section "Spin Down".
 
-== Radio Devices (Wifi, Bluetooth, WWAN)
-=== Debian Squeeze: Why aren't the devices specified in DEVICES_TO_DISABLE_ON_STARTUP disabled on system startup?
+= Radio Devices (Wifi, Bluetooth, WWAN) =
+== Debian Squeeze: Why aren't the devices specified in DEVICES_TO_DISABLE_ON_STARTUP disabled on system startup? ==
 
 Debian Squeeze (but not Wheezy) has the peculiarity to re-enable all radio devices when showing the login dialog (GDM). Depending on system startup speed this supersedes TLP's settings. As a workaround add the following line in **/etc/rc.local**:
 {{{
@@ -95,9 +137,9 @@ Debian Squeeze (but not Wheezy) has the peculiarity to re-enable all radio devic
 }}}
 Remove the commands for the radios you do not wish to disable and adapt the delay in seconds given in the sleep command. 
 
-== Graphics ==
+= Graphics =
 
-=== Why does my display flicker upon changing the power source? ===
+== Why does my display flicker upon changing the power source? ==
 This is caused by the radeon power profile (driver radeon only, kernel 2.6.35 an above). To disable the setting use:
 {{{
 RADEON_POWER_PROFILE_ON_AC=default
@@ -106,7 +148,7 @@ RADEON_POWER_PROFILE_ON_BAT=default
 See [[TLP Configuration]], section "Radeon".
 
 
-== Audio ==
+= Audio =
 When encountering problems with the sound output, for example clicking noises, try to disable audio power save:
 {{{
 SOUND_POWER_SAVE=0
@@ -114,9 +156,9 @@ SOUND_POWER_SAVE=0
 See [[TLP Configuration]], section "Audio".
 
 
-== Powertop ==
+= Powertop =
 
-=== Why does Powertop suggest more power saving settings with TLP already running? ===
+== Why does Powertop suggest more power saving settings with TLP already running? ==
 Powertop's suggestions need some "interpretation":
 
 **Message "Runtime PM for PCI Device" **
@@ -150,9 +192,9 @@ wlan0(iwl3945): power management = off (disabled by kernel)
 Probably incorrect suggestion by powertop
 
 
-== Battery ==
+= Battery =
 
-=== Why is my battery charged up to 100% – ignoring the charge thresholds? ===
+== Why is my battery charged up to 100% – ignoring the charge thresholds? ==
 Possible causes are:
 
 **Laptop is not a ThinkPad**
@@ -183,7 +225,7 @@ sudo tlp setcharge
 }}}
 See [[TLP|TLP Linux Advanced Power Management]], section "Change Battery Charge Thresholds".
 
-=== Charge thresholds shown by tlp-stat do not correspond to the configured ones ===
+== Charge thresholds shown by tlp-stat do not correspond to the configured ones ==
 Possible causes are:
 
 **Configuration was not activated**
@@ -202,13 +244,13 @@ to activate the thresholds.
 
 On these series the threshold values shown by {{{tlp-stat}}} do not correspond to the written values. For example the setting START_CHARGE_THRESH_BATx=75 / STOP_CHARGE_THRESH_BATx=80 shows 81 / 80. The described behavior is caused by tp-smapi, not by TLP. Nonetheless the charge thresholds work as configured.
 
-=== What exactly does the lower charge threshold START_CHARGE_THRESH_BATx do? ===
+== What exactly does the lower charge threshold START_CHARGE_THRESH_BATx do? ==
 START_CHARGE_THRESH_BATx ensures that the battery is not recharged immediately after every short discharge process. The charging process starts only when the previous discharge was below the value of START_CHARGE_THRESH_BATx.
 
-=== Can I prevent the discharging of the battery by setting the lower threshold? ===
+== Can I prevent the discharging of the battery by setting the lower threshold? ==
 No. Discharging the battery can be prevented only by connecting the power supply or switching off the ThinkPad.
 
-=== Impossible to set the lower threshold (X220, T420, ...) ===
+== Impossible to set the lower threshold (X220, T420, ...) ==
 Symptoms:
 * {{{tlp-stat}}} shows: 
 {{{
@@ -224,7 +266,7 @@ Cause: beginning with ThinkPads of the Sandy Bridge generation tp-smapi does not
 
 Solution: none at the moment.
 
-=== Impossible to recalibrate (X220, T420, ...) ===
+== Impossible to recalibrate (X220, T420, ...) ==
 Symptom:
 * {{{tlp discharge}}} or {{{recalibrate}}} show the message:
 {{{
@@ -233,18 +275,18 @@ Symptom:
 
 Cause: see the section about the lower threshold above.
 
-=== I disabled the charge thresholds, but they remain effective ===
+== I disabled the charge thresholds, but they remain effective ==
 If you just remove the charge thresholds from the configuration, they remain active because they are stored in the battery controller. There are two ways to return to factory settings 96 / 100%:
 * Briefly remove the battery 
 * [[tlp fullcharge|TLP Linux Advanced Power Management]], section "Set Battery Charge Thresholds to Factory Settings".
 
-=== My battery does not charge anymore after recalibration, shows X% remaining capacity constantly ===
+== My battery does not charge anymore after recalibration, shows X% remaining capacity constantly ==
 Most probable cause: battery is defect (and was it even before the recalibration attempt).
 
 
-== Drive Slot / Ultrabay ==
+= Drive Slot / Ultrabay =
 
-=== Why is the optical drive not powered off on battery? ===
+== Why is the optical drive not powered off on battery? ==
 Possible causes are:
 
 **ThinkPad without Ultrabay**
