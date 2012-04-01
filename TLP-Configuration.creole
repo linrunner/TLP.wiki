@@ -275,9 +275,9 @@ Disables builtin radio devices upon system shutdown. May be used as a workaround
 }}}
 Set ThinkPad battery charge thresholds for main battery (BAT0) and auxiliary/Ultrabay battery (BAT1). Values are given as a percentage of the full capacity. 
 
-Charging starts upon connecting ac power, but only if the remaining capacity is below the value of START_CHARGE_TRESH. Charging stops when reaching the STOP_CHARGE_TRESH value.
+Charging starts upon connecting ac power, but only if the remaining capacity is below the value of START_CHARGE_TRESH (lower threshold). Charging stops when reaching the STOP_CHARGE_TRESH (upper threshold) value.
 
-The [[default configuration file|https://github.com/linrunner/TLP/blob/master/default]] provides sample settings designed to minimize battery wear - the battery is charged to 80% only. However these settings are disabled by default and must be enabled explicitly by the user (remove the leading '#'). The effective hardware defaults are 96 / 100%. 
+The [[default configuration file|https://github.com/linrunner/TLP/blob/master/default]] provides sample settings designed to minimize battery wear - the battery is charged to 80% only. However these settings are disabled by default and must be enabled explicitly by the user (remove the leading '#'). Note that even the hardware defaults of 96 / 100% – effective without TLP – already prevent battery wear by blocking short charge cycles.
 
 **Hint:** the charging process is not controlled by software, but by the hardware. TLP just writes the thresholds to the hardware registers (via [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]]).
 
