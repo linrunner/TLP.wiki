@@ -106,19 +106,10 @@ apt-get install --no-install-recommends tlp tlp-rdw tp-smapi-dkms smartmontools 
 == Gentoo ==
 Installation of [[TLP for Gentoo|http://de.gentoo-wiki.com/wiki/TLP]] is described in the [[Gentoo Wiki|http://de.gentoo-wiki.com/wiki/TLP]].
 
-== openSUSE 11.3 – 12.1 ===
+== openSUSE 11.4 and higher ===
 The following steps install TLP on openSUSE (in a root shell).
 
 Add package repositories:
-
-**openSUSE 11.3**
-{{{
-zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSUSE_11.3/home:cdersch:TLP.repo
-}}}
-In case the contrib repo is not yet active:
-{{{
-zypper ar -f http://download.opensuse.org/repositories/openSUSE:/11.3:/Contrib/standard/openSUSE:11.3:Contrib.repo 
-}}}
 
 **openSUSE 11.4**
 {{{
@@ -138,6 +129,11 @@ In case the contrib repo is not yet active:
 zypper ar -f http://download.opensuse.org/repositories/openSUSE:/Factory:/Contrib/openSUSE_12.1/openSUSE:Factory:Contrib.repo
 }}}
 
+**openSUSE Tumbleweed**
+{{{
+zypper ar -f http://download.opensuse.org/repositories/home:/cdersch:/TLP/openSUSE_Tumbleweed/home:cdersch:TLP.repo
+}}}
+
 Update repository data:
 {{{
 zypper ref
@@ -145,13 +141,14 @@ zypper ref
 
 Install the following packages:
 * **tlp** //(TLP repo)//
+* **tlp-rdw** //(TLP repo)// – optional, Radio Device Wizard
 * **tp_smapi-kmp-desktop** //(contrib repo)// – optional //ThinkPad only//, [[tp-smapi|http://www.thinkwiki.org/wiki/Tp_smapi]] is needed for battery charge thresholds and ThinkPad specific status output of {{{tlp-stat}}}; Package name must be adapted to your kernel variant, use {{{uname -r}}}
 * **smartmontools** //(openSUSE repo)// – optional, needed by  {{{tlp-stat}}} to display disk drive S.M.A.R.T. data
 * **ethtool** //(openSUSE repo)// – optional, needed to disable wake on lan
 
 Install the above packages with the following command (in a root shell):
 {{{
-zypper in tlp tp_smapi-kmp-desktop smartmontools ethtool
+zypper in tlp tlp-rdw tp_smapi-kmp-desktop smartmontools ethtool
 }}}
 
 = Kernel Boot Options =
