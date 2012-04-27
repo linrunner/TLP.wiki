@@ -125,8 +125,8 @@ SSD's don't have moving parts, therefore this setting is "don't care" for them a
   DISK_IOSCHED="deadline cfq"
 }}}
 Sets the [[I/O scheduler|http://en.wikipedia.org/wiki/I/O_scheduling]] per disk. Possible values:
-* cfq – Linux default, suggestion for conventional HDD's
-* deadline – suggestion for SSD's
+* cfq – Linux default, suggestion for both conventional HDD's and SSD's
+* deadline – alternative for SSD's
 * noop – alternative for SSD
 * anticipatory – deprecated
 
