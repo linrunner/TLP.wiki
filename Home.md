@@ -1,5 +1,3 @@
-# TLP – Linux Advanced Power Management #
+TLP is an advanced power management tool for Linux.
 
-TLP is a power management tool for Linux.
-
-Documentation is published at the [project website](http://linrunner.de/tlp)
+Documentation is published at the [project website](http://linrunner.de/tlp).
